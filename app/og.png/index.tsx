@@ -1,0 +1,86 @@
+import { h } from '@buntal/http'
+import { ImageResponse } from '@vercel/og'
+
+export const GET = h(async (req) => {
+  const metadata = req.query?.metadata ? JSON.parse(
+    atob(req.query.metadata)
+  ) : null as {
+    title: string
+    description?: string
+  } | null
+  return new ImageResponse(metadata ? (
+    <div
+      style={{
+        height: '100%',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        backgroundColor: '#fff',
+        color: '#000',
+        padding: '0 80px',
+        backgroundImage: `url(${new URL(req.url).origin}/bg.png)`,
+        backgroundSize: 'cover',
+      }}
+    >
+      <div style={{
+        display: 'flex',
+        fontSize: 40,
+        lineHeight: 1.5,
+        textWrap: 'balance'
+      }}>
+        {metadata.title}
+      </div>
+      <div style={{
+        display: 'flex',
+        marginTop: 40,
+        fontSize: 24,
+        lineHeight: 1.5,
+        textWrap: 'balance'
+      }}>
+        {metadata.description || ''}
+      </div>
+      <div style={{
+        display: 'flex',
+        marginTop: 40,
+        fontSize: 22,
+        lineHeight: 1.5,
+        opacity: 0.6,
+      }}>
+        {'//lang'}
+      </div>
+    </div>
+  ) : (
+    <div
+      style={{
+        height: '100%',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        backgroundColor: '#fff',
+        color: '#000',
+        padding: '0 80px',
+        backgroundImage: `url(${new URL(req.url).origin}/bg.png)`,
+        backgroundSize: 'cover',
+      }}
+    >
+      <div style={{
+        display: 'flex',
+        fontSize: 40,
+        lineHeight: 1.5,
+        textWrap: 'balance'
+      }}>
+        {'//lang'}
+      </div>
+    </div>
+  ),
+  {
+    width: 1200,
+    height: 630,
+  })
+})
