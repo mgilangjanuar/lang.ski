@@ -49,7 +49,7 @@ export const GET = h(async (req) => {
         lineHeight: 1.5,
         opacity: 0.6,
       }}>
-        {'//lang'}
+        {'//lang.ski'}
       </div>
     </div>
   ) : (
@@ -75,7 +75,7 @@ export const GET = h(async (req) => {
         lineHeight: 1.5,
         textWrap: 'balance'
       }}>
-        {'//lang'}
+        {'//lang.ski'}
       </div>
     </div>
   ),
