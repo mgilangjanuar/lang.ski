@@ -44,7 +44,7 @@ export default function HomePage({
         <p className="text-balance text-base">
           A founding engineer, SaaS creator, and solo founder of an AI-based software agency based in Indonesia.
         </p>
-        <h3>
+        {/* <h3>
           works
         </h3>
         <ul>
@@ -75,11 +75,11 @@ export default function HomePage({
               </li>
             </ul>
           </li>
-        </ul>
+        </ul> */}
         <h3>
           projects
         </h3>
-        <ul>
+        <ul className="list-none pl-0 flex flex-wrap gap-2 flex-row [&>li]:my-0">
           <li>
             <a className="font-normal no-underline hover:underline" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">
               Buntal JS
