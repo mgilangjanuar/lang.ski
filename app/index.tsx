@@ -39,10 +39,10 @@ export default function HomePage({
         <h2 className="font-[Montserrat]">
           M Gilang Januar
         </h2>
-        <p className="sm:text-balance text-base">
+        <p className="text-balance text-base">
           A founding engineer, SaaS creator, and solo founder of an AI-based software agency based in Indonesia.
         </p>
-        <h3>
+        <h3 className="font-[Montserrat]">
           writings
         </h3>
         <ul>
@@ -57,7 +57,7 @@ export default function HomePage({
             </li>
           ))}
         </ul>
-        <h3>
+        <h3 className="font-[Montserrat]">
           talks
         </h3>
         <ul>
