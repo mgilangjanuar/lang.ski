@@ -45,6 +45,41 @@ export default function HomePage({
           A founding engineer, SaaS creator, and solo founder of an AI-based software agency based in Indonesia.
         </p>
         <h3>
+          works
+        </h3>
+        <ul>
+          <li>
+            <a className="font-semibold no-underline hover:underline" href="https://glidely.ai" target="_blank" rel="noopener noreferrer">Glidely</a>
+            <ul className="list-none pl-0">
+              <li>
+                <em>Founding Engineer</em> | May 2025 - present
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a className="font-semibold no-underline hover:underline" href="https://chat.helpedby.ai/home" target="_blank" rel="noopener noreferrer">Helpedby AI</a>
+            <ul className="list-none pl-0">
+              <li>
+                <em>Founder</em> | May 2023 - May 2025
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a className="font-semibold no-underline hover:underline" href="https://bahasa.ai/about" target="_blank" rel="noopener noreferrer">Bahasa.ai</a>
+            <ul className="list-none pl-0">
+              <li>
+                <em>VP of Engineering</em> | Oct 2019 - May 2023
+              </li>
+              <li>
+                <em>Software Engineer</em> | Feb 2019 - Sep 2019
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <h3>
+          projects
+        </h3>
+        <h3>
           writings
         </h3>
         <ul>
@@ -65,7 +100,7 @@ export default function HomePage({
         <ul>
           <li>
             <a className="font-normal no-underline hover:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
-              <strong className="font-semibold">Best Practice = B*llsh*t?</strong>, <em>IDSW</em> (Nov 2024)
+              <strong className="font-semibold">Best Practice = B*llsh*t?</strong>, <em>Indonesia Software Developer Conference</em> (Nov 2024)
               <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
             </a>
           </li>
@@ -77,7 +112,7 @@ export default function HomePage({
           </li>
           <li>
             <a className="font-normal no-underline hover:underline" href="https://www.youtube.com/watch?v=k_baN_tPcts" target="_blank" rel="noopener noreferrer">
-              <strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum</em> (Nov 2023)
+              <strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum Conference</em> (Nov 2023)
               <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
             </a>
           </li>
