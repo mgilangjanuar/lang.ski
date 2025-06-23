@@ -19,4 +19,7 @@
   a {
     @apply underline-offset-4;
   }
+  h1, h2, h3 {
+    font-family: 'Montserrat', 'Noto Sans', sans-serif;
+  }
 }

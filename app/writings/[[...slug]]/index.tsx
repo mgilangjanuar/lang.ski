@@ -77,7 +77,7 @@ export default function Post({
 
   return <div className="py-8 space-y-8">
     <div className="container prose mx-auto">
-      <h1 className="text-balance font-[Montserrat]">{title}</h1>
+      <h1 className="text-balance">{title}</h1>
       <div className="flex items-center gap-2 text-sm text-current/70">
         <span>
           M Gilang Januar

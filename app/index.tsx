@@ -38,13 +38,13 @@ export default function HomePage({
   return <div className="container min-h-svh overscroll-none flex flex-col justify-center py-8">
     <div className="flex flex-col-reverse md:flex-row gap-6 sm:gap-8 justify-center mx-auto max-w-3xl w-full">
       <div className="prose">
-        <h2 className="font-[Montserrat]">
+        <h2>
           M Gilang Januar
         </h2>
         <p className="text-balance text-base">
           A founding engineer, SaaS creator, and solo founder of an AI-based software agency based in Indonesia.
         </p>
-        <h3 className="font-[Montserrat]">
+        <h3>
           writings
         </h3>
         <ul>
@@ -59,7 +59,7 @@ export default function HomePage({
             </li>
           ))}
         </ul>
-        <h3 className="font-[Montserrat]">
+        <h3>
           talks
         </h3>
         <ul>
@@ -70,7 +70,7 @@ export default function HomePage({
             </a>
           </li>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://www.linkedin.com/posts/mgilangjanuar_solopreneurship-activity-7173504450546819072-nwFI" target="_blank" rel="noopener noreferrer">
+            <a className="font-normal no-underline hover:underline" href="https://pitch.com/v/solopreneurship-5dmwh9" target="_blank" rel="noopener noreferrer">
               <strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)
               <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
             </a>
