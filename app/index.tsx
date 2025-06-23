@@ -1,7 +1,6 @@
-import ExternalLinkIcon from '@/components/icons/external-link.svg' with { type: 'text' }
 import { loadMetadata } from '@/lib/render'
 import { dateFormat } from '@/lib/utils'
-import { Link, Svg } from 'buntal'
+import { Link } from 'buntal'
 import { readdirSync } from 'fs'
 
 export const $ = async () => {
@@ -81,45 +80,38 @@ export default function HomePage({
         </h3>
         <ul className="list-none pl-0 flex flex-wrap gap-2 flex-row [&>li]:my-0">
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">
-              Buntal JS
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">
+              <span>Buntal JS</span> <span className="text-current/70">↗</span>
             </a>
           </li>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://chat.helpedby.ai" target="_blank" rel="noopener noreferrer">
-              Helpedby AI
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://chat.helpedby.ai" target="_blank" rel="noopener noreferrer">
+              <span>Helpedby AI</span> <span className="text-current/70">↗</span>
             </a>
           </li>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://notes.helpedby.ai" target="_blank" rel="noopener noreferrer">
-              Notes
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://notes.helpedby.ai" target="_blank" rel="noopener noreferrer">
+              <span>Notes</span> <span className="text-current/70">↗</span>
             </a>
           </li>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://nextready.dev" target="_blank" rel="noopener noreferrer">
-              NextReady
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://nextready.dev" target="_blank" rel="noopener noreferrer">
+              <span>NextReady</span> <span className="text-current/70">↗</span>
             </a>
           </li>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://uselateron.com" target="_blank" rel="noopener noreferrer">
-              LaterOn
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://uselateron.com" target="_blank" rel="noopener noreferrer">
+              <span>LaterOn</span> <span className="text-current/70">↗</span>
             </a>
           </li>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://voicetaking.com" target="_blank" rel="noopener noreferrer">
-              VoiceTaking
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://voicetaking.com" target="_blank" rel="noopener noreferrer">
+              <span>VoiceTaking</span> <span className="text-current/70">↗</span>
             </a>
           </li>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://menjadisolopreneur.com" target="_blank" rel="noopener noreferrer">
-              Menjadi Solopreneur
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://menjadisolopreneur.com" target="_blank" rel="noopener noreferrer">
+              <span>Menjadi Solopreneur</span> <span className="text-current/70">↗</span>
             </a>
           </li>
         </ul>
@@ -143,21 +135,18 @@ export default function HomePage({
         </h3>
         <ul>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
-              <strong className="font-semibold">Best Practice = B*llsh*t?</strong>, <em>Indonesia Software Developer Conference</em> (Nov 2024)
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
+              <span><strong className="font-semibold">Best Practice = B*llsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span className="text-current/70">↗</span>
             </a>
           </li>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://pitch.com/v/solopreneurship-5dmwh9" target="_blank" rel="noopener noreferrer">
-              <strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://pitch.com/v/solopreneurship-5dmwh9" target="_blank" rel="noopener noreferrer">
+              <span><strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)</span> <span className="text-current/70">↗</span>
             </a>
           </li>
           <li>
-            <a className="font-normal no-underline hover:underline" href="https://www.youtube.com/watch?v=k_baN_tPcts" target="_blank" rel="noopener noreferrer">
-              <strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum Conference</em> (Nov 2023)
-              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://www.youtube.com/watch?v=k_baN_tPcts" target="_blank" rel="noopener noreferrer">
+              <span><strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum Conference</em> (Nov 2023)</span> <span className="text-current/70">↗</span>
             </a>
           </li>
         </ul>
