@@ -49,18 +49,18 @@ export default function HomePage({
         </p>
         <div className="flex items-center gap-2.5">
           <a href="https://bsky.app/profile/lang.ski" target="_blank" rel="noopener noreferrer" aria-label="Go to lang.ski on Bluesky">
-            <Button className="p-0 size-8" variant="ghost" aria-label="Bluesky">
-              <Svg className="[&>svg]:size-4" src={BlueskyIcon} />
+            <Button className="p-0 size-10" variant="ghost" aria-label="Bluesky">
+              <Svg className="[&>svg]:size-5" src={BlueskyIcon} />
             </Button>
           </a>
           <a href="https://github.com/mgilangjanuar" target="_blank" rel="noopener noreferrer" aria-label="Go to mgilangjanuar on GitHub">
-            <Button className="p-0 size-8" variant="ghost" aria-label="GitHub">
-              <Svg className="[&>svg]:size-4" src={GitHubIcon} />
+            <Button className="p-0 size-10" variant="ghost" aria-label="GitHub">
+              <Svg className="[&>svg]:size-5" src={GitHubIcon} />
             </Button>
           </a>
           <a href="mailto:hi@lang.ski" rel="noopener noreferrer" aria-label="Email me at hi@lang.ski">
-            <Button className="p-0 size-8" variant="ghost" aria-label="Email">
-              <Svg className="[&>svg]:size-4" src={MailIcon} />
+            <Button className="p-0 size-10" variant="ghost" aria-label="Email">
+              <Svg className="[&>svg]:size-5" src={MailIcon} />
             </Button>
           </a>
         </div>
@@ -99,7 +99,7 @@ export default function HomePage({
         <h3>
           projects
         </h3>
-        <ul className="list-none pl-0 flex flex-wrap gap-2 flex-row [&>li]:my-0">
+        <ul className="list-none pl-0 flex flex-wrap gap-2 flex-row [&>li]:my-0 [&>li]:pl-0 space-x-1.5">
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">
               <span>Buntal JS</span> <span>↗</span>
@@ -157,7 +157,7 @@ export default function HomePage({
         <ul>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">Best Practice = B*llsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span>↗</span>
+              <span><strong className="font-semibold">Menjadi Solopreneur: Best Practice == Bullsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span>↗</span>
             </a>
           </li>
           <li>
