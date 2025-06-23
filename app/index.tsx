@@ -102,37 +102,37 @@ export default function HomePage({
         <ul className="list-none pl-0 flex flex-wrap gap-2 flex-row [&>li]:my-0 [&>li]:pl-0 space-x-1.5">
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">
-              <span>Buntal JS</span> <span>↗</span>
+              <span>Buntal JS</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://chat.helpedby.ai" target="_blank" rel="noopener noreferrer">
-              <span>Helpedby AI</span> <span>↗</span>
+              <span>Helpedby AI</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://notes.helpedby.ai" target="_blank" rel="noopener noreferrer">
-              <span>Notes</span> <span>↗</span>
+              <span>Notes</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://nextready.dev" target="_blank" rel="noopener noreferrer">
-              <span>NextReady</span> <span>↗</span>
+              <span>NextReady</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://uselateron.com" target="_blank" rel="noopener noreferrer">
-              <span>LaterOn</span> <span>↗</span>
+              <span>LaterOn</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://voicetaking.com" target="_blank" rel="noopener noreferrer">
-              <span>VoiceTaking</span> <span>↗</span>
+              <span>VoiceTaking</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://menjadisolopreneur.com" target="_blank" rel="noopener noreferrer">
-              <span>Menjadi Solopreneur</span> <span>↗</span>
+              <span>Menjadi Solopreneur</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
         </ul>
@@ -157,17 +157,17 @@ export default function HomePage({
         <ul>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">Menjadi Solopreneur: Best Practice == Bullsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span>↗</span>
+              <span><strong className="font-semibold">Menjadi Solopreneur: Best Practice == Bullsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://pitch.com/v/solopreneurship-5dmwh9" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)</span> <span>↗</span>
+              <span><strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://www.youtube.com/watch?v=k_baN_tPcts" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum Conference</em> (Nov 2023)</span> <span>↗</span>
+              <span><strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum Conference</em> (Nov 2023)</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
         </ul>
