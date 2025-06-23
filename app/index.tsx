@@ -79,6 +79,50 @@ export default function HomePage({
         <h3>
           projects
         </h3>
+        <ul>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">
+              Buntal JS
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            </a>
+          </li>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://chat.helpedby.ai" target="_blank" rel="noopener noreferrer">
+              Helpedby AI
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            </a>
+          </li>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://notes.helpedby.ai" target="_blank" rel="noopener noreferrer">
+              Notes
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            </a>
+          </li>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://nextready.dev" target="_blank" rel="noopener noreferrer">
+              NextReady
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            </a>
+          </li>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://uselateron.com" target="_blank" rel="noopener noreferrer">
+              LaterOn
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            </a>
+          </li>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://voicetaking.com" target="_blank" rel="noopener noreferrer">
+              VoiceTaking
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            </a>
+          </li>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://menjadisolopreneur.com" target="_blank" rel="noopener noreferrer">
+              Menjadi Solopreneur
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
+            </a>
+          </li>
+        </ul>
         <h3>
           writings
         </h3>
