@@ -1,6 +1,8 @@
 import { loadMDX } from '@/lib/render'
+import { dateFormat } from '@/lib/utils'
 import type { Req } from '@buntal/http'
-import type { MetaProps } from 'buntal'
+import { Link, type MetaProps } from 'buntal'
+import { Notfound } from 'buntal/components/notfound'
 import { join } from 'path'
 import { useMemo } from 'react'
 
@@ -31,7 +33,7 @@ export const $ = async (req: Req) => {
     return {
       ...result,
       _meta: {
-        title,
+        title: `${title} ~//lang.ski`,
         description,
         og: {
           image: og,
@@ -59,12 +61,7 @@ export default function Post({
   data?: Awaited<ReturnType<typeof $>>
 }>) {
   if (data?.notFound) {
-    return (
-      <div className="container mx-auto prose py-8">
-        <h1>Post not found</h1>
-        <p>The requested blog post could not be found.</p>
-      </div>
-    )
+    return <Notfound />
   }
 
   const metadata = useMemo(
@@ -72,21 +69,25 @@ export default function Post({
     [data]
   )
   const title = useMemo(() => metadata?.title as string | undefined, [metadata])
-  const description = useMemo(
-    () => metadata?.description as string | undefined,
-    [metadata]
-  )
   const date = useMemo(
-    () => metadata?.date as string | Date | undefined,
+    () => metadata?.published as string | Date | undefined,
     [metadata]
   )
   const html = useMemo(() => (data && 'html' in data ? data.html : ''), [data])
 
-  return <div className="py-8">
-
+  return <div className="py-8 space-y-4">
+    <div className="container max-w-prose mx-auto">
+      <Link href="/" className="text-sm text-current/70 hover:text-current cursor-pointer hover:underline underline-offset-4">
+        &larr; Back to home
+      </Link>
+    </div>
     <div className="container prose mx-auto">
+      <h1>{title}</h1>
+      {date && <time dateTime={date.toString()} className="text-sm text-current/70">
+        {dateFormat(date)}
+      </time>}
       {/* eslint-disable-next-line @eslint-react/dom/no-dangerously-set-innerhtml */}
-      <div dangerouslySetInnerHTML={{ __html: html }} />
+      {html && <div dangerouslySetInnerHTML={{ __html: html }} />}
     </div>
   </div>
 }

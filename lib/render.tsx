@@ -34,7 +34,10 @@ async function renderMDXToStaticMarkup(filePath: string): Promise<MDXResult> {
     return {
       component: ComponentType,
       html: renderToStaticMarkup(<ComponentType />),
-      metadata: data
+      metadata: {
+        title: 'Untitled Post',
+        ...data
+      }
     }
   } finally {
     URL.revokeObjectURL(url)
