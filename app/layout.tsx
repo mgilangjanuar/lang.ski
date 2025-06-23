@@ -14,14 +14,19 @@ export default function RootLayout({
       <head>
         <Meta
           {...{
-            title: '//lang',
+            title: '//lang.ski',
             description: 'Thoughts from a random technical founder and software engineer',
             og: {
-              image: 'https://lang.ski/og.png'
+              image: 'https://lang.ski/og.png',
+              type: 'website',
+              site_name: '//lang.ski',
+              url: 'https://lang.ski'
             },
             twitter: {
               image: 'https://lang.ski/og.png',
+              card: 'summary_large_image'
             },
+            author: 'M Gilang Januar',
             ...(data?._meta || {})
           }}
         />

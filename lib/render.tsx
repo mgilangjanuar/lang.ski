@@ -7,7 +7,11 @@ import { renderToStaticMarkup } from 'react-dom/server'
 interface MDXResult {
   component: ComponentType
   html: string
-  metadata: Record<string, unknown>
+  metadata: {
+    title: string,
+    description?: string,
+    [key: string]: unknown
+  }
 }
 
 async function renderMDXToStaticMarkup(filePath: string): Promise<MDXResult> {
