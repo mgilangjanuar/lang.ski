@@ -1,13 +1,82 @@
-export default function HomePage() {
-  return <div className="container min-h-svh overscroll-none flex flex-col justify-center">
-    <div className="flex flex-col-reverse md:flex-row gap-6 justify-center md:items-center mx-auto max-w-2xl w-full">
+import { loadMetadata } from '@/lib/render'
+import { Link } from 'buntal'
+import { readdirSync } from 'fs'
+
+export const $ = async () => {
+  const files = readdirSync('./app/writings/[[...slug]]', {
+    recursive: true
+  }).filter(
+    (file) => typeof file === 'string' && file.endsWith('.mdx')
+  ) as string[]
+  return {
+    posts: files.map(
+      (file) =>
+        ({
+          ...loadMetadata(`./app/writings/[[...slug]]/${file}`),
+          slug: file.replace(/\.mdx$/, '')
+        }) as {
+          title: string
+          slug: string
+          published: string | Date
+          [key: string]: unknown
+        }
+    ).sort((a, b) => {
+      const dateA = new Date(a.published)
+      const dateB = new Date(b.published)
+      return dateB.getTime() - dateA.getTime()
+    })
+  }
+}
+
+export default function HomePage({
+  data
+}: Readonly<{
+  data?: Awaited<ReturnType<typeof $>>
+}>) {
+  return <div className="container min-h-svh overscroll-none flex flex-col justify-center py-8">
+    <div className="flex flex-col-reverse md:flex-row gap-8 justify-center mx-auto max-w-3xl w-full">
       <div className="prose">
-        <h2>
+        <h2 className="font-[Montserrat]">
           M Gilang Januar
         </h2>
-        <p className="text-balance text-sm sm:text-base">
+        <p className="text-balance text-base">
           A founding engineer, SaaS creator, and solo founder at a software agency based in Indonesia.
         </p>
+        <h3>
+          writings
+        </h3>
+        <ul>
+          {data?.posts.map((post) => (
+            <li key={post.slug}>
+              <Link
+                className="font-normal no-underline hover:underline"
+                href={`/writings/${post.slug}`}
+              >
+                {post.title || post.slug}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <h3>
+          talks
+        </h3>
+        <ul>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
+              <strong className="font-semibold">Best Practice = B*llsh*t?</strong>, <em>IDSW</em> (Nov 2024)
+            </a>
+          </li>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://www.linkedin.com/posts/mgilangjanuar_solopreneurship-activity-7173504450546819072-nwFI" target="_blank" rel="noopener noreferrer">
+              <strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)
+            </a>
+          </li>
+          <li>
+            <a className="font-normal no-underline hover:underline" href="https://www.youtube.com/watch?v=k_baN_tPcts" target="_blank" rel="noopener noreferrer">
+              <strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum</em> (Nov 2023)
+            </a>
+          </li>
+        </ul>
       </div>
       <div>
         <pre className="leading-tight tracking-wide sm:text-[5px] text-[4px] not-prose w-fit">

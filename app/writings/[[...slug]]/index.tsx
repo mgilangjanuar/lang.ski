@@ -77,7 +77,7 @@ export default function Post({
 
   return <div className="py-8 space-y-4">
     <div className="container max-w-prose mx-auto">
-      <Link href="/" className="text-sm text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2">
+      <Link href="/" className="text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2">
         &larr; <span>back to home</span>
       </Link>
     </div>
