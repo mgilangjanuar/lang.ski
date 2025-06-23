@@ -75,12 +75,7 @@ export default function Post({
   )
   const html = useMemo(() => (data && 'html' in data ? data.html : ''), [data])
 
-  return <div className="py-8 space-y-4">
-    <div className="container max-w-prose mx-auto">
-      <Link href="/" className="text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2">
-        &larr; <span>back to home</span>
-      </Link>
-    </div>
+  return <div className="py-8 space-y-8">
     <div className="container prose mx-auto">
       <h1 className="text-balance font-[Montserrat]">{title}</h1>
       <div className="flex items-center gap-2 text-sm text-current/70">
@@ -98,6 +93,11 @@ export default function Post({
       </div>
       {/* eslint-disable-next-line @eslint-react/dom/no-dangerously-set-innerhtml */}
       {html && <div dangerouslySetInnerHTML={{ __html: html }} />}
+    </div>
+    <div className="container max-w-prose mx-auto">
+      <Link href="/" className="text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2">
+        &larr; <span>back to home</span>
+      </Link>
     </div>
   </div>
 }

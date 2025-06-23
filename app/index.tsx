@@ -66,19 +66,19 @@ export default function HomePage({
           <li>
             <a className="font-normal no-underline hover:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
               <strong className="font-semibold">Best Practice = B*llsh*t?</strong>, <em>IDSW</em> (Nov 2024)
-              <Svg className="inline-block [&>svg]:!size-3 ml-2" src={ExternalLinkIcon} />
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:underline" href="https://www.linkedin.com/posts/mgilangjanuar_solopreneurship-activity-7173504450546819072-nwFI" target="_blank" rel="noopener noreferrer">
               <strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)
-              <Svg className="inline-block [&>svg]:!size-3 ml-2" src={ExternalLinkIcon} />
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:underline" href="https://www.youtube.com/watch?v=k_baN_tPcts" target="_blank" rel="noopener noreferrer">
               <strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum</em> (Nov 2023)
-              <Svg className="inline-block [&>svg]:!size-3 ml-2" src={ExternalLinkIcon} />
+              <Svg className="inline-block [&>svg]:!size-3 ml-1.5" src={ExternalLinkIcon} />
             </a>
           </li>
         </ul>
