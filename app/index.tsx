@@ -34,13 +34,13 @@ export default function HomePage({
   data?: Awaited<ReturnType<typeof $>>
 }>) {
   return <div className="container min-h-svh overscroll-none flex flex-col justify-center py-8">
-    <div className="flex flex-col-reverse md:flex-row gap-8 justify-center mx-auto max-w-3xl w-full">
+    <div className="flex flex-col-reverse md:flex-row gap-6 sm:gap-8 justify-center mx-auto max-w-3xl w-full">
       <div className="prose">
         <h2 className="font-[Montserrat]">
           M Gilang Januar
         </h2>
-        <p className="text-balance text-base">
-          A founding engineer, SaaS creator, and solo founder at a software agency based in Indonesia.
+        <p className="sm:text-balance text-base">
+          A founding engineer, SaaS creator, and solo founder of an AI-based software agency based in Indonesia.
         </p>
         <h3>
           writings
