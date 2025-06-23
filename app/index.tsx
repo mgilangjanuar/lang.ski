@@ -1,6 +1,10 @@
+import Button from '@/components/button'
+import BlueskyIcon from '@/components/icons/brand-bluesky.svg' with { type: 'text' }
+import GitHubIcon from '@/components/icons/brand-github.svg' with { type: 'text' }
+import MailIcon from '@/components/icons/mail.svg' with { type: 'text' }
 import { loadMetadata } from '@/lib/render'
 import { dateFormat } from '@/lib/utils'
-import { Link } from 'buntal'
+import { Link, Svg } from 'buntal'
 import { readdirSync } from 'fs'
 
 export const $ = async () => {
@@ -43,6 +47,23 @@ export default function HomePage({
         <p className="text-balance text-base">
           A founding engineer, SaaS creator, and solo founder of an AI-based software agency based in Indonesia.
         </p>
+        <div className="flex items-center gap-2.5">
+          <a href="https://bsky.app/profile/lang.ski" target="_blank" rel="noopener noreferrer" aria-label="Go to lang.ski on Bluesky">
+            <Button className="p-0 size-8" variant="ghost" aria-label="Bluesky">
+              <Svg className="[&>svg]:size-4" src={BlueskyIcon} />
+            </Button>
+          </a>
+          <a href="https://github.com/mgilangjanuar" target="_blank" rel="noopener noreferrer" aria-label="Go to mgilangjanuar on GitHub">
+            <Button className="p-0 size-8" variant="ghost" aria-label="GitHub">
+              <Svg className="[&>svg]:size-4" src={GitHubIcon} />
+            </Button>
+          </a>
+          <a href="mailto:hi@lang.ski" rel="noopener noreferrer" aria-label="Email me at hi@lang.ski">
+            <Button className="p-0 size-8" variant="ghost" aria-label="Email">
+              <Svg className="[&>svg]:size-4" src={MailIcon} />
+            </Button>
+          </a>
+        </div>
         {/* <h3>
           works
         </h3>
@@ -81,37 +102,37 @@ export default function HomePage({
         <ul className="list-none pl-0 flex flex-wrap gap-2 flex-row [&>li]:my-0">
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">
-              <span>Buntal JS</span> <span className="text-current/70">↗</span>
+              <span>Buntal JS</span> <span>↗</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://chat.helpedby.ai" target="_blank" rel="noopener noreferrer">
-              <span>Helpedby AI</span> <span className="text-current/70">↗</span>
+              <span>Helpedby AI</span> <span>↗</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://notes.helpedby.ai" target="_blank" rel="noopener noreferrer">
-              <span>Notes</span> <span className="text-current/70">↗</span>
+              <span>Notes</span> <span>↗</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://nextready.dev" target="_blank" rel="noopener noreferrer">
-              <span>NextReady</span> <span className="text-current/70">↗</span>
+              <span>NextReady</span> <span>↗</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://uselateron.com" target="_blank" rel="noopener noreferrer">
-              <span>LaterOn</span> <span className="text-current/70">↗</span>
+              <span>LaterOn</span> <span>↗</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://voicetaking.com" target="_blank" rel="noopener noreferrer">
-              <span>VoiceTaking</span> <span className="text-current/70">↗</span>
+              <span>VoiceTaking</span> <span>↗</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://menjadisolopreneur.com" target="_blank" rel="noopener noreferrer">
-              <span>Menjadi Solopreneur</span> <span className="text-current/70">↗</span>
+              <span>Menjadi Solopreneur</span> <span>↗</span>
             </a>
           </li>
         </ul>
@@ -136,22 +157,22 @@ export default function HomePage({
         <ul>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">Best Practice = B*llsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span className="text-current/70">↗</span>
+              <span><strong className="font-semibold">Best Practice = B*llsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span>↗</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://pitch.com/v/solopreneurship-5dmwh9" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)</span> <span className="text-current/70">↗</span>
+              <span><strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)</span> <span>↗</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://www.youtube.com/watch?v=k_baN_tPcts" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum Conference</em> (Nov 2023)</span> <span className="text-current/70">↗</span>
+              <span><strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum Conference</em> (Nov 2023)</span> <span>↗</span>
             </a>
           </li>
         </ul>
       </div>
-      <div>
+      <div className="space-y-6">
         <pre className="leading-tight tracking-wide sm:text-[5px] text-[4px] not-prose w-fit">
           {`?.                                                                            .?
 
