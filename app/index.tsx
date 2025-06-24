@@ -44,8 +44,8 @@ export default function HomePage({
         <h2>
           M Gilang Januar
         </h2>
-        <p className="text-balance text-base">
-          A founding engineer, SaaS creator, and solo founder of an AI-based software agency based in Indonesia.
+        <p className="sm:text-balance text-base">
+          A founding engineer, SaaS creator, and solo founder of an AI-based software agency in Indonesia.
         </p>
         <div className="flex items-center gap-2.5">
           <a href="https://bsky.app/profile/lang.ski" target="_blank" rel="noopener noreferrer" aria-label="Go to lang.ski on Bluesky">
