@@ -157,7 +157,7 @@ export default function HomePage({
         <ul>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">Menjadi Solopreneur: Best Practice == Bullsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span className="font-mono">↗&#xFE0E;</span>
+              <span><strong className="font-semibold">Best Practice == Bullsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
