@@ -14,16 +14,16 @@ export default function RootLayout({
       <head>
         <Meta
           {...{
-            title: '//lang.ski',
+            title: '//lang',
             description: 'Thoughts from a random technical founder and software engineer',
             og: {
-              image: 'https://lang.ski/og.png?v=0.0.1',
+              image: 'https://lang.ski/og.png?v=0.0.2',
               type: 'website',
-              site_name: '//lang.ski',
+              site_name: '//lang',
               url: 'https://lang.ski'
             },
             twitter: {
-              image: 'https://lang.ski/og.png?v=0.0.1',
+              image: 'https://lang.ski/og.png?v=0.0.2',
               card: 'summary_large_image'
             },
             author: 'M Gilang Januar',
@@ -31,7 +31,7 @@ export default function RootLayout({
           }}
         />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="stylesheet" href="/globals.css?v=0.0.10" />
+        <link rel="stylesheet" href="/globals.css?v=0.0.11" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
