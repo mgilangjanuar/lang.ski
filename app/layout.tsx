@@ -31,7 +31,7 @@ export default function RootLayout({
           }}
         />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="stylesheet" href="/globals.css?v=0.0.7" />
+        <link rel="stylesheet" href="/globals.css?v=0.0.8" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -46,11 +46,11 @@ export default function RootLayout({
         </div>
         <div className="border-t border-current/10 max-w-4xl mx-auto mt-12">
           <div className="container prose max-w-full py-12 text-center text-sm">
-            <p className="text-balance text-current/50">
+            <p className="text-balance text-current/75">
               This is a personal website, not affiliated with any of my employers.
               The views expressed here are my own and do not reflect the views of my employers.
             </p>
-            <p className="flex items-center justify-center flex-wrap gap-2 text-current/70">
+            <p className="flex items-center justify-center flex-wrap gap-2 text-current">
               <span>
                 © {new Date().getFullYear()} M Gilang Januar
               </span>

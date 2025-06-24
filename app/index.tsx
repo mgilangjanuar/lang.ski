@@ -38,7 +38,7 @@ export default function HomePage({
 }: Readonly<{
   data?: Awaited<ReturnType<typeof $>>
 }>) {
-  return <div className="container min-h-svh overscroll-none flex flex-col justify-center py-8">
+  return <div className="container min-h-svh flex flex-col justify-center py-8">
     <div className="flex flex-col-reverse md:flex-row gap-6 lg:gap-8 justify-center mx-auto max-w-3xl w-full">
       <div className="prose">
         <h2>
