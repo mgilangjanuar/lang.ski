@@ -60,6 +60,7 @@ export default function Post({
 }: Readonly<{
   data?: Awaited<ReturnType<typeof $>>
 }>) {
+  if (!data) return
   if (data?.notFound) {
     return <Notfound />
   }
