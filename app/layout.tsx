@@ -17,13 +17,13 @@ export default function RootLayout({
             title: '//lang.ski',
             description: 'Thoughts from a random technical founder and software engineer',
             og: {
-              image: 'https://lang.ski/og.png',
+              image: 'https://lang.ski/og.png?v=0.0.1',
               type: 'website',
               site_name: '//lang.ski',
               url: 'https://lang.ski'
             },
             twitter: {
-              image: 'https://lang.ski/og.png',
+              image: 'https://lang.ski/og.png?v=0.0.1',
               card: 'summary_large_image'
             },
             author: 'M Gilang Januar',

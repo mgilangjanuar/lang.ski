@@ -24,7 +24,7 @@ export const $ = async (req: Req) => {
     // Load and render MDX content
     const result = await loadMDX(mdPath)
     const { title, description } = result.metadata
-    const og = `https://lang.ski/og.png?metadata=${btoa(
+    const og = `https://lang.ski/og.png?v=0.0.1&metadata=${btoa(
       JSON.stringify({
         title,
         description
