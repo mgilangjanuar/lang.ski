@@ -31,7 +31,7 @@ export default function RootLayout({
           }}
         />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="stylesheet" href="/globals.css?v=0.0.4" />
+        <link rel="stylesheet" href="/globals.css?v=0.0.5" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -40,7 +40,28 @@ export default function RootLayout({
         />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <div className="border-t border-current/10 max-w-4xl mx-auto mt-12">
+          <div className="container prose py-12 text-center">
+            <p className="text-sm text-current/70 text-balance">
+              This is a personal website, not affiliated with any of my employers.
+              The views expressed here are my own and do not reflect the views of my employers.
+            </p>
+            <p className="flex items-center justify-center gap-2 text-sm text-current/70">
+              <span>
+                © {new Date().getFullYear()} M Gilang Januar
+              </span>
+              <span>
+                &#183;
+              </span>
+              <span>
+                Built with <a className="font-normal text-inherit" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">Buntal JS</a>
+              </span>
+            </p>
+          </div>
+        </div>
+      </body>
     </html>
   )
 }
