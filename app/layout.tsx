@@ -50,7 +50,7 @@ export default function RootLayout({
               This is a personal website, not affiliated with any of my employers.
               The views expressed here are my own and do not reflect the views of my employers.
             </p>
-            <p className="flex items-center justify-center gap-2 text-current/70">
+            <p className="flex items-center justify-center flex-wrap gap-2 text-current/70">
               <span>
                 © {new Date().getFullYear()} M Gilang Januar
               </span>
