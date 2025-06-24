@@ -27,25 +27,26 @@ export const GET = h(async (req) => {
     >
       <div style={{
         display: 'flex',
-        fontSize: 40,
-        lineHeight: 1.5,
-        textWrap: 'balance'
+        fontSize: 52,
+        fontWeight: 600,
+        lineHeight: 1.2,
+        textWrap: 'balance',
       }}>
         {metadata.title}
       </div>
       <div style={{
         display: 'flex',
         marginTop: 40,
-        fontSize: 24,
+        fontSize: 32,
         lineHeight: 1.5,
-        textWrap: 'balance'
+        textWrap: 'balance',
       }}>
         {metadata.description || ''}
       </div>
       <div style={{
         display: 'flex',
-        marginTop: 40,
-        fontSize: 22,
+        marginTop: 80,
+        fontSize: 32,
         lineHeight: 1.5,
         opacity: 0.6,
       }}>
@@ -71,9 +72,10 @@ export const GET = h(async (req) => {
     >
       <div style={{
         display: 'flex',
-        fontSize: 40,
+        fontSize: 52,
         lineHeight: 1.5,
-        textWrap: 'balance'
+        textWrap: 'balance',
+        fontWeight: 600,
       }}>
         {'//lang.ski'}
       </div>
@@ -82,5 +84,23 @@ export const GET = h(async (req) => {
   {
     width: 1200,
     height: 630,
+    fonts: [
+      {
+        name: 'Noto Sans',
+        style: 'normal',
+        weight: 400,
+        data: await (
+          await fetch('https://cdn.jsdelivr.net/fontsource/fonts/noto-sans@latest/latin-400-normal.ttf')
+        ).arrayBuffer(),
+      },
+      {
+        name: 'Noto Sans',
+        style: 'normal',
+        weight: 600,
+        data: await (
+          await fetch('https://cdn.jsdelivr.net/fontsource/fonts/noto-sans@latest/latin-600-normal.ttf')
+        ).arrayBuffer(),
+      },
+    ]
   })
 })
