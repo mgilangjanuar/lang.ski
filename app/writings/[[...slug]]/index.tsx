@@ -33,7 +33,7 @@ export const $ = async (req: Req) => {
     return {
       ...result,
       _meta: {
-        title: `${title} ~//lang`,
+        title,
         description,
         og: {
           image: og,
@@ -44,7 +44,8 @@ export const $ = async (req: Req) => {
         twitter: {
           image: og,
           card: 'summary_large_image'
-        }
+        },
+        author: 'M Gilang Januar',
       } satisfies MetaProps
     }
   } catch (error) {
