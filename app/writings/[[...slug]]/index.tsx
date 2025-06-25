@@ -46,6 +46,9 @@ export const $ = async (req: Req) => {
           card: 'summary_large_image'
         },
         author: 'M Gilang Januar',
+        ...result.metadata.keywords ? {
+          keywords: result.metadata.keywords as string
+        } : {}
       } satisfies MetaProps
     }
   } catch (error) {
