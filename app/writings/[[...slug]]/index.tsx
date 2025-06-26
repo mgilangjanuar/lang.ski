@@ -11,7 +11,6 @@ export const $ = async (req: Req) => {
   const slug = req.params.slug
   if (!slug) return
 
-  console.log('Loading MDX for slug:', slug)
   const mdPath = join(__dirname, slug + '.mdx')
 
   // Check if MDX file exists
@@ -100,12 +99,7 @@ export default function Post({
           </time>
         </>}
       </div>
-      {typeof window === 'undefined' ? (
-        // eslint-disable-next-line @eslint-react/dom/no-dangerously-set-innerhtml
-        html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <></>
-      ) : (
-        content ? <Preview source={content} /> : <></>
-      )}
+      <Preview source={content} html={html} />
     </div>
     <div className="container max-w-prose mx-auto">
       <Link href="/" className="text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2">
