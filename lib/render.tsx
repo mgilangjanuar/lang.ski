@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 interface MDXResult {
   html: string
-  content: string
+  content: string,
   metadata: {
     title: string,
     description?: string,

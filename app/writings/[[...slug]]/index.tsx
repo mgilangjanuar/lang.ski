@@ -1,5 +1,4 @@
 import { loadMDX } from '@/lib/render'
-import { Preview } from '@/lib/render.client'
 import { dateFormat } from '@/lib/utils'
 import type { Req } from '@buntal/http'
 import { Link, type MetaProps } from 'buntal'
@@ -81,7 +80,6 @@ export default function Post({
     [metadata]
   )
   const html = useMemo(() => (data && 'html' in data ? data.html : ''), [data])
-  const content = useMemo(() => (data && 'content' in data ? data.content : ''), [data])
 
   return <div className="py-8 space-y-8">
     <div className="container prose mx-auto">
@@ -99,7 +97,8 @@ export default function Post({
           </time>
         </>}
       </div>
-      <Preview source={content} html={html} />
+      {/* eslint-disable-next-line @eslint-react/dom/no-dangerously-set-innerhtml */}
+      <div dangerouslySetInnerHTML={{ __html: html }} />
     </div>
     <div className="container max-w-prose mx-auto">
       <Link href="/" className="text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2">
