@@ -1,12 +1,11 @@
 import { compile } from '@mdx-js/mdx'
 import { readFileSync } from 'fs'
 import matter from 'gray-matter'
-import type { ComponentType } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 interface MDXResult {
-  component: ComponentType
   html: string
+  content: string
   metadata: {
     title: string,
     description?: string,
@@ -32,8 +31,8 @@ async function renderMDXToStaticMarkup(filePath: string): Promise<MDXResult> {
     const component = await import(url)
     const ComponentType = component.default
     return {
-      component: ComponentType,
       html: renderToStaticMarkup(<ComponentType />),
+      content,
       metadata: {
         title: 'Untitled Post',
         ...data
