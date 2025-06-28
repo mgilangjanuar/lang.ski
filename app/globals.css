@@ -28,6 +28,10 @@
     @apply bg-current/10 relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-medium;
   }
 
+  pre > code {
+    @apply p-0 bg-current/0 font-normal;
+  }
+
   code::before, code::after {
     @apply hidden;
   }

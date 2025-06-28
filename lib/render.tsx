@@ -2,6 +2,7 @@ import { compile } from '@mdx-js/mdx'
 import { readFileSync } from 'fs'
 import matter from 'gray-matter'
 import { renderToStaticMarkup } from 'react-dom/server'
+import rehypePrettyCode from 'rehype-pretty-code'
 
 interface MDXResult {
   html: string
@@ -20,7 +21,8 @@ async function renderMDXToStaticMarkup(filePath: string): Promise<MDXResult> {
   const blob = await compile(content, {
     outputFormat: 'program',
     // Add JSX runtime for React 19
-    jsxImportSource: 'react'
+    jsxImportSource: 'react',
+    rehypePlugins: [[rehypePrettyCode]]
   }).then((code) => {
     return new Blob([code.value], { type: 'application/javascript' })
   })
