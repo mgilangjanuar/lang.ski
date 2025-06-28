@@ -15,7 +15,7 @@ Inspired by the Next.js experience, I’m trying to build my own framework. Here
 
 ### Tech Stack
 
-I opted for Bun as the primary technology stack, primarily because it efficiently accomplishes the necessary tasks. Regarding the front-end library, React is my choice, given its large and highly supportive community, in addition to the numerous supporting libraries available for it.
+I opted for [Bun](https://bun.sh) as the primary technology stack, primarily because it efficiently accomplishes the necessary tasks. Regarding the front-end library, [React](https://react.dev) is my choice, given its large and highly supportive community, in addition to the numerous supporting libraries available for it.
 
 ### Modularity
 
@@ -30,6 +30,23 @@ So, I built 2 variants of it. My principle when building the framework is that i
 - `buntal`
 
   This is a full-stack framework that uses `@buntal/http` under the hood and is used to build advanced user interface applications. Of course, it should be able to handle HTTP requests.
+
+### File-based Routing System
+
+By leveraging Bun's [FileSystemRouter](https://bun.sh/docs/api/file-system-router) API, we can now build a seamless Next.js-like router. Developers will likely not need extensive router configuration when building applications. Therefore, this is essential for a good developer experience.
+
+Here's the router design that supports loading pages, layouts, and APIs.
+
+```
+app/
+├─ index.tsx
+├─ layout.tsx
+├─ about/
+│  └─ index.tsx
+└─ api/
+   └─ ping/
+      └─ index.ts
+```
 
 ### Lifecycle
 

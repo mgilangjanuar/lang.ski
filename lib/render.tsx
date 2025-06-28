@@ -6,7 +6,6 @@ import rehypePrettyCode from 'rehype-pretty-code'
 
 interface MDXResult {
   html: string
-  content: string,
   metadata: {
     title: string,
     description?: string,
@@ -32,9 +31,10 @@ async function renderMDXToStaticMarkup(filePath: string): Promise<MDXResult> {
   try {
     const component = await import(url)
     const ComponentType = component.default
+    const html = renderToStaticMarkup(<ComponentType />)
+      .replace(/ <a /gi, ' <a target="_blank" ')
     return {
-      html: renderToStaticMarkup(<ComponentType />),
-      content,
+      html,
       metadata: {
         title: 'Untitled Post',
         ...data
