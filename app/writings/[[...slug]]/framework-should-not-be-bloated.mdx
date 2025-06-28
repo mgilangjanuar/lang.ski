@@ -9,7 +9,7 @@ A good web framework lets developers pick the tools they need. This is because d
 
 ![illustration](/writings/GsMslYqbkAAvK9n.jpeg)
 
-I've been using Next.js for almost 5 years. It has the best developer experience so far, and is built by a great team and community. I love it, until I need a big machine to develop and build my single web page.
+I've been using [Next.js](https://nextjs.org/) for almost 5 years. It has the best developer experience so far, and is built by a great team and community. I love it, until I need a big machine to develop and build my single web page.
 
 Inspired by the Next.js experience, I’m trying to build my own framework. Here are some key points about the concept, idea, and more.
 
@@ -37,7 +37,7 @@ By leveraging Bun's [FileSystemRouter](https://bun.sh/docs/api/file-system-route
 
 Here's the router design that supports loading pages, layouts, and APIs.
 
-```sh
+```
 app/
 ├─ index.tsx
 ├─ layout.tsx
@@ -57,17 +57,27 @@ const router = new Bun.FileSystemRouter({
 })
 ```
 
-Now, the challenge is how to build a page that supports multiple layouts, populates search queries, parameters, server-side loaded data, and so on. Well, thanks to Sonnet 4 for that.
+Now, the challenge is how to build a page that supports rendering multiple layouts, populates search queries, parameters, server-side loaded data, and so on. Well, thanks to Sonnet 4 for that.
 
 ### Server-side Rendering
 
-I want the element returned for the server to be the same as the element returned for the client-side. It's extremely important for search engines to read web pages easily. To achieve this, the framework must care about SSR and stay hydrated. Hydration is a technique associated with SSR and involves transforming a server-rendered HTML document into a fully interactive web application on the client side. <sup>[[1](https://www.workingsoftware.dev/understanding-ssr-with-hydration-for-software-architects)]</sup>
+I want the element returned for the server to be the same as the element returned for the client-side. It's extremely important for search engines to read web pages easily. To achieve this, the framework must care about SSR and **always be hydrated**. Hydration is a technique associated with SSR and involves transforming a server-rendered HTML document into a fully interactive web application on the client side. <sup>[[1](https://www.workingsoftware.dev/understanding-ssr-with-hydration-for-software-architects)]</sup>
 
-The idea is to build a web page that is requested by the user on the server-side and handle seamless navigation if the user requests a page with an internal link. To handle seamless navigation, we can build a router provider that works like React Router or Next.js navigation libraries.
+The idea is to build a web page on the server-side and handle seamless navigation if the user requests a page with an internal link. To handle seamless navigation, we can build a router provider that works like [React Router](https://reactrouter.com/) or Next.js navigation libraries.
 
 ### Lifecycle
 
-![lifecycle](/writings/shapes%20at%2025-06-26%2013.03.30.png)
+Here is the lifecycle of the framework I designed.
+
+[![lifecycle](/writings/shapes%20at%2025-06-26%2013.03.30.png)](/writings/shapes%20at%2025-06-26%2013.03.30.png)
 
 The left part describes the process for building `root.js`—the main script responsible for seamless navigation, layout rendering, front-end logic, and more. The right part explains the server-side process of rendering the requested page.
+
+### About the Name
+
+I named it Buntal because of a mistake I made in Dec 2024.
+
+[![](/writings/tweet-1863561564370190390.png)](https://x.com/mgilangjanuar/status/1863561564370190390)
+
+### Conclusion
 
