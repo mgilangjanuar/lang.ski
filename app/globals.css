@@ -23,4 +23,12 @@
   h1, h2, h3 {
     font-family: 'Montserrat', var(--font-sans);
   }
+
+  code {
+    @apply bg-current/10 relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-medium;
+  }
+
+  code::before, code::after {
+    @apply hidden;
+  }
 }

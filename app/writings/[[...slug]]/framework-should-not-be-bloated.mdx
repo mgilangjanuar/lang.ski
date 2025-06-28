@@ -5,15 +5,32 @@ keywords: framework, bloated, features, performance, developer experience, bunta
 published: 2025-06-25
 ---
 
-Web frameworks are supposed to allow them to choose the dependencies they need. As developers, we have many considerations regarding this, such as performance, developer experience, community, maintainability, etc. Therefore, the framework should allow developers freedom.
+A good web framework lets developers pick the tools they need. This is because developers think about things like how fast it runs, how easy it is to use, how much community help is available, and how simple it is to maintain. So, the framework should give developers choices.
 
 ![illustration](/writings/GsMslYqbkAAvK9n.jpeg)
 
 I've been using Next.js for almost 5 years. It has the best developer experience so far, and is built by a great team and community. I love it, until I need a big machine to develop and build my single web page.
 
-Inspired by the Next.js experience, I’m trying to build my own framework. Here are some key points about the idea, concept, and more.
+Inspired by the Next.js experience, I’m trying to build my own framework. Here are some key points about the concept, idea, and more.
+
+### Tech Stack
+
+I opted for Bun as the primary technology stack, primarily because it efficiently accomplishes the necessary tasks. Regarding the front-end library, React is my choice, given its large and highly supportive community, in addition to the numerous supporting libraries available for it.
 
 ### Modularity
 
+My framework should be capable of handling simple and advanced use cases. So, what if I only want to create a simple REST API or a webhook? This makes sense if I don't want to install React or other front-end libraries. And, if I want to build a ChatGPT-like application, it should be able to have modern web APIs.
+
+So, I built 2 variants of it. My principle when building the framework is that it should be simple and have no unnecessary dependencies, if possible.
+
+- `@buntal/http`
+
+  This is a library for handling all HTTP requests. So, we can build server-side applications with it. The experience using it is similar to Express.js or Next.js—with a file-based routing system.
+
+- `buntal`
+
+  This is a full-stack framework that uses `@buntal/http` under the hood and is used to build advanced user interface applications. Of course, it should be able to handle HTTP requests.
+
+### Lifecycle
 
 ![lifecycle](/writings/shapes%20at%2025-06-26%2013.03.30.png)
