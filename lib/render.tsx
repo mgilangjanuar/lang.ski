@@ -32,7 +32,7 @@ async function renderMDXToStaticMarkup(filePath: string): Promise<MDXResult> {
     const component = await import(url)
     const ComponentType = component.default
     const html = renderToStaticMarkup(<ComponentType />)
-      .replace(/ <a /gi, ' <a target="_blank" ')
+      .replace(/(\s?)<a /gi, '$1<a target="_blank" ')
     return {
       html,
       metadata: {

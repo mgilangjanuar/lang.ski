@@ -31,13 +31,13 @@ So, I built 2 variants of it. My principle when building the framework is that i
 
   This is a full-stack framework that uses `@buntal/http` under the hood and is used to build advanced user interface applications. Of course, it should be able to handle HTTP requests.
 
-### File-based Routing System
+### File-based Router
 
 By leveraging Bun's [FileSystemRouter](https://bun.sh/docs/api/file-system-router) API, we can now build a seamless Next.js-like router. Developers will likely not need extensive router configuration when building applications. Therefore, this is essential for a good developer experience.
 
 Here's the router design that supports loading pages, layouts, and APIs.
 
-```
+```sh
 app/
 ├─ index.tsx
 ├─ layout.tsx
@@ -47,6 +47,17 @@ app/
    └─ ping/
       └─ index.ts
 ```
+
+We can easily load all routers like this:
+
+```ts
+const router = new Bun.FileSystemRouter({
+  style: "nextjs",
+  dir: "/path/to/pages"
+})
+```
+
+Now, the challenge is how to build a page that supports multiple layouts, populates search queries, parameters, and a server-side loader, and so on. Well, thanks to Sonnet 4 for that.
 
 ### Lifecycle
 
