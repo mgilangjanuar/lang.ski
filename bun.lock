@@ -252,7 +252,7 @@
 
     "bun-types": ["bun-types@1.2.17", "", { "dependencies": { "@types/node": "*" } }, "sha512-ElC7ItwT3SCQwYZDYoAH+q6KT4Fxjl8DtZ6qDulUFBmXA8YB4xo+l54J9ZJN+k2pphfn9vk7kfubeSd5QfTVJQ=="],
 
-    "buntal": ["buntal@0.1.15", "", { "dependencies": { "@buntal/http": "latest", "react": "^19.1.0", "react-dom": "^19.1.0" }, "peerDependencies": { "typescript": "^5" } }, "sha512-AIHCprZL9WeNMCdC/2jHpmiFFsrvJVQhs/nkGetWgtCthJEtOcV8OlWPJCRwAWm86wqPKvjn2QUfuiOE2n+otA=="],
+    "buntal": ["buntal@0.1.16", "", { "dependencies": { "@buntal/http": "latest", "react": "^19.1.0", "react-dom": "^19.1.0" }, "peerDependencies": { "typescript": "^5" } }, "sha512-mo4KZkVauoVFFVqz/3XQyUeTp66bjZi+ZXARvPYczl6TvLrntUaK/qVn2hwGwY0rqFItDcLdZbdA4NmQkED1gg=="],
 
     "callsites": ["callsites@3.1.0", "", {}, "sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ=="],
 
