@@ -26,6 +26,10 @@ export const POST = h(async (req, res) => {
     return res.status(400).json({ error: 'Message is required' })
   }
 
+  if (message.length > 420) {
+    return res.status(400).json({ error: 'Message is too long, maximum 420 characters' })
+  }
+
   let user: User | null = null
   let realMessage = message
   if (user_id) {

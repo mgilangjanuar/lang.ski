@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 
 const btnVariant = {
   default: 'bg-gray-900 text-white hover:bg-gray-800 focus:ring-gray-500 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:hover:bg-gray-400',
-  ghost: 'bg-transparent text-gray-900 hover:bg-gray-100 focus:ring-gray-500 disabled:cursor-not-allowed disabled:hover:bg-transparent'
+  ghost: 'bg-transparent text-gray-900 hover:bg-gray-100 focus:ring-gray-500 disabled:text-gray-400 disabled:cursor-not-allowed disabled:hover:bg-transparent'
 }
 
 export default function Button({

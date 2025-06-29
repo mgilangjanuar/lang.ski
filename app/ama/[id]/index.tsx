@@ -32,7 +32,7 @@ export const $ = async (req: Req) => {
   }
 }
 
-export default function AmaDetail({ params, data }: Readonly<{ params: { id: string }, data?: Awaited<ReturnType<typeof $>> }>) {
+export default function AmaDetail({ params }: Readonly<{ params: { id: string } }>) {
   const [messages, setMessages] = useState<Message[]>([])
 
   const fetchMessage = useCallback(async () => {
@@ -67,13 +67,8 @@ export default function AmaDetail({ params, data }: Readonly<{ params: { id: str
 
   return <div className="pb-8 space-y-8 max-w-4xl mx-auto">
     <Header />
-    {data?._meta && (
-      <div className="container prose max-w-full">
-        <img src={data._meta.og?.image} alt="Open Graph Image" className="w-full h-auto rounded-md shadow" />
-      </div>
-    )}
-    {messages.slice(1).map((message, i) => (
-      <div className={cn('container ml-0 prose md:prose-lg max-w-full whitespace-pre-line', i > 0 ? 'border-l-4 ml-4 border-current/10 pl-6' : '')} key={message.id}>
+    {messages.map((message, i) => (
+      <div className={cn('container ml-0 prose md:prose-lg max-w-full whitespace-pre-line break-words', i > 0 ? 'border-l-4 ml-4 border-current/10 pl-6' : '')} key={message.id}>
         <p>
           {message.message.trim()}
         </p>

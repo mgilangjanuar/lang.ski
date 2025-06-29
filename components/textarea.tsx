@@ -64,7 +64,7 @@ export default function Textarea({
       onChange={handleChange}
       placeholder={placeholder}
       className={cn(
-        'w-full resize-none rounded-md border border-gray-200 bg-white px-3 py-2 text-base text-gray-900 placeholder-gray-500 transition-colors duration-200 ease-in-out',
+        'w-full resize-none rounded-md border border-gray-200 bg-white px-3 py-2 !text-sm text-gray-900 placeholder-gray-500 transition-colors duration-200 ease-in-out',
         'focus:border-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2',
         'disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500',
         className
