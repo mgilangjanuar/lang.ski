@@ -12,6 +12,7 @@ export default function RootLayout({
 }>) {
 
   useEffect(() => {
+    // temporary hack to prevent flickering on initial load
     document.body.style.visibility = 'visible'
   }, [])
 
