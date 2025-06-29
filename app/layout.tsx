@@ -52,7 +52,7 @@ export default function RootLayout({
         </div>
         <div className="border-t border-current/10 max-w-4xl mx-auto mt-12">
           <div className="container prose max-w-full py-12 text-center text-sm">
-            <p className="text-balance text-current/75">
+            <p className="sm:text-balance text-current/75">
               This is a personal website, not affiliated with any of my employers.
               The views expressed here are my own and do not reflect the views of my employers.
             </p>

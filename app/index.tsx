@@ -114,7 +114,9 @@ export default function HomePage({
                 className="font-normal no-underline hover:underline"
                 href={`/writings/${post.slug}`}
               >
-                {post.title || post.slug} ({dateFormat(post.published)})
+                {post.title || post.slug} <span className="whitespace-nowrap">
+                  ({dateFormat(post.published)})
+                </span>
               </Link>
             </li>
           ))}
@@ -125,17 +127,20 @@ export default function HomePage({
         <ul>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://x.com/idswdev/status/1857691980568133814" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">Best Practice == Bullsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span> <span className="font-mono">↗&#xFE0E;</span>
+              <span><strong className="font-semibold">Best Practice == Bullsh*t?</strong>, <em>IDSW Conference</em> (Nov 2024)</span>{' '}
+              <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://pitch.com/v/solopreneurship-5dmwh9" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)</span> <span className="font-mono">↗&#xFE0E;</span>
+              <span><strong className="font-semibold">Solopreneurship</strong>, <em>Guest Lecture at University of Indonesia</em> (Mar 2024)</span>{' '}
+              <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
           <li>
             <a className="font-normal no-underline hover:[&>span:first-child]:underline" href="https://www.youtube.com/watch?v=k_baN_tPcts" target="_blank" rel="noopener noreferrer">
-              <span><strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum Conference</em> (Nov 2023)</span> <span className="font-mono">↗&#xFE0E;</span>
+              <span><strong className="font-semibold">The Business Mind in a Pragmatic Engineer: &ldquo;Building Boring Business&rdquo;</strong>, <em>Teknum Conference</em> (Nov 2023)</span>{' '}
+              <span className="font-mono">↗&#xFE0E;</span>
             </a>
           </li>
         </ul>
