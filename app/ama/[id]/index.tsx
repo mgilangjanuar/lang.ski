@@ -1,4 +1,6 @@
+import Header from '@/components/header'
 import type { Message } from '@/lib/db'
+import { cn } from '@/lib/utils'
 import type { Req } from '@buntal/http'
 import type { MetaProps } from 'buntal'
 import { useCallback, useEffect, useState } from 'react'
@@ -31,14 +33,31 @@ export const $ = async (req: Req) => {
 }
 
 export default function AmaDetail({ params }: Readonly<{ params: { id: string } }>) {
-  const [message, setMessage] = useState<Message>()
+  const [messages, setMessages] = useState<Message[]>([])
 
   const fetchMessage = useCallback(async () => {
     if (!params.id) return
     const res = await fetch(`/api/messages/${params.id}`)
     if (res.ok) {
       const data = await res.json()
-      setMessage(data)
+      const messages = [data]
+
+      const fetchChildren = async (id: string): Promise<Message | null> => {
+        const res = await fetch(`/api/messages?reply_to=${id}`)
+        if (res.ok) {
+          const data = await res.json()
+          return data[0] || null
+        }
+        return null
+      }
+
+      let lastMessage: Message | null = data
+      while (lastMessage) {
+        lastMessage = await fetchChildren(lastMessage.id)
+        if (lastMessage) messages.push(lastMessage)
+      }
+
+      setMessages(messages)
     }
   }, [params.id])
 
@@ -46,7 +65,12 @@ export default function AmaDetail({ params }: Readonly<{ params: { id: string } 
     fetchMessage()
   }, [fetchMessage])
 
-  return <div>
-    {params.id}
+  return <div className="pb-8 space-y-8 max-w-4xl mx-auto">
+    <Header />
+    {messages.map((message, i) => (
+      <div className={cn('container ml-0 prose md:prose-lg md:max-w-2xl whitespace-pre-line', i > 0 && 'border-l-4 ml-4 border-current/10 pl-4')} key={message.id}>
+        {message.message.trim()}
+      </div>
+    ))}
   </div>
 }

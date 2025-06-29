@@ -4,29 +4,18 @@ import { randomUUIDv7 } from 'bun'
 import { publicEncrypt } from 'crypto'
 
 export const GET = h((req, res) => {
-  const { pub_key, user_id, page = 1 } = req.query as {
-    pub_key?: string
-    user_id?: string
+  const { reply_to, page = 1 } = req.query as {
+    reply_to?: string
     page?: string
   }
 
-  let uid: string | null = user_id || null
-  if (uid) {
-    const user = db.query('SELECT * FROM users WHERE id = ?1 ORDER BY created_at DESC LIMIT 1').as(User).get(uid)
-    if (!user) {
-      return res.status(404).json({ error: 'User not found' })
-    }
-  } else if (pub_key) {
-    const user = db.query('SELECT * FROM users WHERE pub_key = ?1 ORDER BY created_at DESC LIMIT 1').as(User).get(pub_key)
-    if (!user) {
-      return res.status(404).json({ error: 'User not found' })
-    }
-    uid = user.id
-  }
-
-  const data = db.query('SELECT * FROM messages WHERE user_id is ? ORDER BY created_at DESC LIMIT ? OFFSET ?')
+  const data = db.query('SELECT * FROM messages WHERE reply_to is $reply_to ORDER BY created_at DESC LIMIT $limit OFFSET $offset')
     .as(Message)
-    .all(uid || null, 20, (Number(page) - 1) * 20)
+    .all({
+      $reply_to: reply_to || null,
+      $limit: 20,
+      $offset: (Number(page) - 1) * 20,
+    })
   return res.json(data)
 })
 
