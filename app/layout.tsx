@@ -1,4 +1,4 @@
-import { Meta, type MetaProps } from 'buntal'
+import { Link, Meta, type MetaProps } from 'buntal'
 import { useEffect } from 'react'
 
 export default function RootLayout({
@@ -59,10 +59,7 @@ export default function RootLayout({
             </p>
             <p className="flex items-center justify-center flex-wrap gap-2 text-current">
               <span>
-                © {new Date().getFullYear()} M Gilang Januar
-              </span>
-              <span>
-                &#183;
+                © {new Date().getFullYear()} <Link href="/"><img src="/signature.png" alt="Signature" width={72} loading="lazy" className="inline-block w-[72px] h-auto !my-0 !mx-2" /></Link>
               </span>
               <span>
                 Built with <a className="font-normal text-inherit" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">Buntal JS</a>

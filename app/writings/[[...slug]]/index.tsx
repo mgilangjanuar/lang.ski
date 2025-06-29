@@ -1,3 +1,4 @@
+import Header from '@/components/header'
 import { loadMDX } from '@/lib/render'
 import { dateFormat } from '@/lib/utils'
 import type { Req } from '@buntal/http'
@@ -81,7 +82,8 @@ export default function Post({
   )
   const html = useMemo(() => (data && 'html' in data ? data.html : ''), [data])
 
-  return <div className="py-8 space-y-8">
+  return <div className="pb-8 space-y-8 max-w-4xl mx-auto">
+    <Header />
     <div className="container prose md:prose-lg md:max-w-2xl mx-auto">
       <h1 className="text-balance">{title}</h1>
       <div className="flex items-center gap-2 text-sm md:text-base text-current/70">

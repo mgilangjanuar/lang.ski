@@ -1,6 +1,8 @@
+import Card, { CardContent, CardFooter } from '@/components/card'
 import type { Message } from '@/lib/db'
-import type { MetaProps } from 'buntal'
-import { useCallback, useState } from 'react'
+import { dateFormat } from '@/lib/utils'
+import { useRouter, type MetaProps } from 'buntal'
+import { useCallback, useEffect, useState } from 'react'
 
 export const $ = {
   _meta: {
@@ -10,6 +12,7 @@ export const $ = {
 }
 
 export default function Ama() {
+  const r = useRouter()
   const [messages, setMessages] = useState<Message[]>([])
 
   const fetchMessages = useCallback(async (page: number = 1) => {
@@ -20,9 +23,50 @@ export default function Ama() {
     }
   }, [])
 
+  useEffect(() => {
+    fetchMessages()
+  }, [fetchMessages])
+
   return <div className="py-8">
     <div className="container max-w-4xl mx-auto">
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure laudantium dolorum incidunt mollitia sunt voluptatibus ipsam at deleniti laborum, officiis in omnis praesentium neque, earum necessitatibus, autem reiciendis minima natus.
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="space-y-6">
+          {messages.filter((_, i) => i % 3 === 0).map((message) => (
+            <Card key={message.id} className="cursor-pointer" onClick={() => r.push(`/ama/${message.id}`)}>
+              <CardContent>
+                {message.message.trim()}
+              </CardContent>
+              <CardFooter className="text-sm text-current/70 border-t border-gray-100 pt-4">
+                {dateFormat(message.created_at)}
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+        <div className="space-y-6">
+          {messages.filter((_, i) => i % 3 === 1).map((message) => (
+            <Card key={message.id} className="cursor-pointer" onClick={() => r.push(`/ama/${message.id}`)}>
+              <CardContent>
+                {message.message.trim()}
+              </CardContent>
+              <CardFooter className="text-sm text-current/70 border-t border-gray-100 pt-4">
+                {dateFormat(message.created_at)}
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+        <div className="space-y-6">
+          {messages.filter((_, i) => i % 3 === 2).map((message) => (
+            <Card key={message.id} className="cursor-pointer" onClick={() => r.push(`/ama/${message.id}`)}>
+              <CardContent>
+                {message.message.trim()}
+              </CardContent>
+              <CardFooter className="text-sm text-current/70 border-t border-gray-100 pt-4">
+                {dateFormat(message.created_at)}
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </div>
     </div>
   </div>
 }
