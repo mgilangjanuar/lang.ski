@@ -22,25 +22,36 @@ export default function Checkbox({
 
   return (
     <div className={cn('flex items-center', className)}>
-      <input
-        type="checkbox"
-        id={id}
-        checked={checked}
-        onChange={handleChange}
-        disabled={disabled}
-        className={cn(
-          'h-4 w-4 rounded border-2 border-gray-300 bg-white',
-          'checked:bg-gray-900 checked:border-gray-900 checked:text-white',
-          'focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:outline-none',
-          'disabled:cursor-not-allowed disabled:opacity-50 disabled:checked:bg-gray-400',
-          'cursor-pointer transition-colors duration-200 ease-in-out',
-          'appearance-none relative',
-          'checked:after:content-["✔"] checked:after:absolute checked:after:inset-0',
-          'checked:after:flex checked:after:items-center checked:after:justify-center',
-          'checked:after:text-white checked:after:text-xs checked:after:font-bold'
-        )}
-        {...props}
-      />
+      <div className="relative w-4 h-4">
+        <input
+          type="checkbox"
+          id={id}
+          checked={checked}
+          onChange={handleChange}
+          disabled={disabled}
+          className={cn(
+            'h-4 w-4 rounded border-2 border-gray-300 bg-white',
+            'checked:bg-gray-900 checked:border-gray-900',
+            'focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:outline-none',
+            'disabled:cursor-not-allowed disabled:opacity-50 disabled:checked:bg-gray-400',
+            'cursor-pointer transition-colors duration-200 ease-in-out',
+            'appearance-none relative'
+          )}
+          {...props}
+        />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="absolute top-[2px] left-[1px] w-3.5 h-3.5 text-white pointer-events-none z-10"
+        >
+          <path d="M5 12l5 5l10 -10" />
+        </svg>
+      </div>
       {children && (
         <label
           htmlFor={id}
