@@ -69,12 +69,14 @@ export default function AmaDetail({ params, data }: Readonly<{ params: { id: str
     <Header />
     {data?._meta && (
       <div className="container prose max-w-full">
-        <img src={data._meta.og?.image} alt="Open Graph Image" className="w-full h-auto rounded-md" />
+        <img src={data._meta.og?.image} alt="Open Graph Image" className="w-full h-auto rounded-md shadow" />
       </div>
     )}
-    {messages.map((message, i) => (
-      <div className={cn('container ml-0 prose md:prose-lg max-w-full whitespace-pre-line', i > 0 && 'border-l-4 ml-4 border-current/10 pl-4')} key={message.id}>
-        {message.message.trim()}
+    {messages.slice(1).map((message, i) => (
+      <div className={cn('container ml-0 prose md:prose-lg max-w-full whitespace-pre-line', i > 0 ? 'border-l-4 ml-4 border-current/10 pl-6' : '')} key={message.id}>
+        <p>
+          {message.message.trim()}
+        </p>
       </div>
     ))}
   </div>

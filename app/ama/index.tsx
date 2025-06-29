@@ -1,5 +1,6 @@
 import Button from '@/components/button'
 import Card, { CardContent, CardFooter } from '@/components/card'
+import Checkbox from '@/components/checkbox'
 import Header from '@/components/header'
 import ArrowUp from '@/components/icons/arrow-up.svg' with { type: 'text' }
 import Textarea from '@/components/textarea'
@@ -45,15 +46,24 @@ export default function Ama() {
         const data = Object.fromEntries(new FormData(e.currentTarget).entries())
         console.log('Submitting message:', data)
       }}>
-        <Textarea name="message" maxLength={420} value={input} onChange={({ target }) => setInput(target.value)} onKeyDown={e => {
-          if (e.key === 'Enter' && e.metaKey) {
-            e.preventDefault()
-            if (input.trim()) {
-              e.currentTarget.form?.requestSubmit()
+        <Textarea
+          name="message"
+          maxLength={420}
+          value={input}
+          onChange={({ target }) => setInput(target.value)}
+          onKeyDown={e => {
+            if (e.key.toLowerCase() === 'enter' && e.metaKey) {
+              e.preventDefault()
+              if (input.trim()) {
+                e.currentTarget.form?.requestSubmit()
+              }
             }
-          }
-        }} />
-        <div className="flex justify-end gap-2 w-full">
+          }}
+        />
+        <div className="flex justify-end gap-4 w-full">
+          <Checkbox name="encrypt" id="encrypt">
+            Encrypt
+          </Checkbox>
           <Button className="flex gap-2 items-center" aria-label="Post a message" disabled={!input.trim()} type="submit">
             <Svg className="[&>svg]:size-4" src={ArrowUp} />
             Post
