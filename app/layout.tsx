@@ -1,4 +1,5 @@
 import { Meta, type MetaProps } from 'buntal'
+import { useEffect } from 'react'
 
 export default function RootLayout({
   children,
@@ -9,6 +10,11 @@ export default function RootLayout({
     _meta: MetaProps
   }
 }>) {
+
+  useEffect(() => {
+    document.body.style.visibility = 'visible'
+  }, [])
+
   return (
     <html lang="en">
       <head>
@@ -31,7 +37,7 @@ export default function RootLayout({
           }}
         />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="stylesheet" href="/globals.css?v=0.0.15" />
+        <link rel="stylesheet" href="/globals.css?v=0.0.16" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -40,7 +46,7 @@ export default function RootLayout({
         />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" media="print" />
       </head>
-      <body>
+      <body style={{ visibility: 'hidden' }}>
         <div className="min-h-screen">
           {children}
         </div>
