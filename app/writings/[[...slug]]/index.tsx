@@ -103,7 +103,7 @@ export default function Post({
       <div dangerouslySetInnerHTML={{ __html: html }} />
     </div>
     <div className="container max-w-prose md:max-w-2xl mx-auto">
-      <Link href="/" className="text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2 text-sm md:text-base">
+      <Link href="/" className="text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2 text-base md:text-lg">
         &larr; <span>back to home</span>
       </Link>
     </div>

@@ -47,7 +47,7 @@ export default function Checkbox({
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="absolute top-[2px] left-[1px] w-3.5 h-3.5 text-white pointer-events-none z-10"
+          className="absolute top-[2.5px] left-[1px] w-3.5 h-3.5 text-white pointer-events-none z-10"
         >
           <path d="M5 12l5 5l10 -10" />
         </svg>

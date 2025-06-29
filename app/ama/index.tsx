@@ -133,11 +133,11 @@ export default function Ama() {
         )}
         <div className="flex justify-end gap-4 w-full">
           <Checkbox name="encrypt" id="encrypt" checked={encrypt} onChange={setEncrypt}>
-            Encrypt
+            encrypt
           </Checkbox>
           <Button className="flex gap-2 items-center" aria-label="Post a message" disabled={!input.trim()} type="submit">
             <Svg className="[&>svg]:size-4" src={ArrowUp} />
-            Post
+            post
           </Button>
         </div>
       </form>

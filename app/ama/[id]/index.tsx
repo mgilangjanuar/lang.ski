@@ -16,8 +16,8 @@ export const $ = async (req: Req) => {
   )}`
   return {
     _meta: {
-      title: req.params.id,
-      description: `Someone asked: ${json.message}`,
+      title: `${json.message.slice(0, 55)}${json.message.length > 55 ? '...' : ''}`,
+      description: 'Ask me anything at lang.ski/ama',
       og: {
         image: og,
         type: 'article',
