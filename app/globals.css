@@ -15,7 +15,7 @@
   }
 }
 
-@utility prose {
+.prose, .prose-lg {
   a {
     @apply underline-offset-4;
   }
@@ -38,5 +38,9 @@
 
   code::before, code::after {
     @apply hidden;
+  }
+
+  img {
+    @apply mx-auto;
   }
 }
