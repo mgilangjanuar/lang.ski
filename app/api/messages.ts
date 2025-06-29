@@ -11,15 +11,20 @@ export const GET = h((req, res) => {
   }
 
   let uid: string | null = user_id || null
-  if (pub_key && !uid) {
-    const user = db.query('SELECT * FROM users WHERE pub_key = ?1').as(User).get(pub_key)
+  if (uid) {
+    const user = db.query('SELECT * FROM users WHERE id = ?1 ORDER BY created_at DESC LIMIT 1').as(User).get(uid)
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' })
+    }
+  } else if (pub_key) {
+    const user = db.query('SELECT * FROM users WHERE pub_key = ?1 ORDER BY created_at DESC LIMIT 1').as(User).get(pub_key)
     if (!user) {
       return res.status(404).json({ error: 'User not found' })
     }
     uid = user.id
   }
 
-  const data = db.query('SELECT * FROM messages WHERE user_id is ? LIMIT ? OFFSET ?')
+  const data = db.query('SELECT * FROM messages WHERE user_id is ? ORDER BY created_at DESC LIMIT ? OFFSET ?')
     .as(Message)
     .all(uid || null, 20, (Number(page) - 1) * 20)
   return res.json(data)
