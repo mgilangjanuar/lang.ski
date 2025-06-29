@@ -32,6 +32,10 @@
     @apply p-0 bg-current/0 font-normal;
   }
 
+  pre > code > span[data-line] {
+    @apply pr-4;
+  }
+
   code::before, code::after {
     @apply hidden;
   }

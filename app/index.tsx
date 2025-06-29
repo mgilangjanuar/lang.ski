@@ -64,38 +64,6 @@ export default function HomePage({
             </Button>
           </a>
         </div>
-        {/* <h3>
-          works
-        </h3>
-        <ul>
-          <li>
-            <a className="font-semibold no-underline hover:underline" href="https://glidely.ai" target="_blank" rel="noopener noreferrer">Glidely</a>
-            <ul className="list-none pl-0">
-              <li>
-                <em>Founding Engineer</em> | May 2025 - present
-              </li>
-            </ul>
-          </li>
-          <li>
-            <a className="font-semibold no-underline hover:underline" href="https://chat.helpedby.ai/home" target="_blank" rel="noopener noreferrer">Helpedby AI</a>
-            <ul className="list-none pl-0">
-              <li>
-                <em>Founder</em> | May 2023 - May 2025
-              </li>
-            </ul>
-          </li>
-          <li>
-            <a className="font-semibold no-underline hover:underline" href="https://bahasa.ai/about" target="_blank" rel="noopener noreferrer">Bahasa.ai</a>
-            <ul className="list-none pl-0">
-              <li>
-                <em>VP of Engineering</em> | Oct 2019 - May 2023
-              </li>
-              <li>
-                <em>Software Engineer</em> | Feb 2019 - Sep 2019
-              </li>
-            </ul>
-          </li>
-        </ul> */}
         <h3>
           projects
         </h3>
