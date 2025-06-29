@@ -25,7 +25,7 @@
   }
 
   code {
-    @apply bg-current/10 relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-medium;
+    @apply bg-current/10 relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm md:text-base font-medium;
   }
 
   pre > code {
