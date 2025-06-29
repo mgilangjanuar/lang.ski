@@ -1,4 +1,5 @@
 import Card, { CardContent, CardFooter } from '@/components/card'
+import Header from '@/components/header'
 import type { Message } from '@/lib/db'
 import { dateFormat } from '@/lib/utils'
 import { useRouter, type MetaProps } from 'buntal'
@@ -27,12 +28,13 @@ export default function Ama() {
     fetchMessages()
   }, [fetchMessages])
 
-  return <div className="py-8">
+  return <div className="pb-8 space-y-8 max-w-4xl mx-auto">
+    <Header />
     <div className="container max-w-4xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="space-y-4">
           {messages.filter((_, i) => i % 3 === 0).map((message) => (
-            <Card key={message.id} className="cursor-pointer" onClick={() => r.push(`/ama/${message.id}`)}>
+            <Card key={message.id} className="cursor-pointer max-w-sm mx-auto" onClick={() => r.push(`/ama/${message.id}`)}>
               <CardContent>
                 {message.message.trim()}
               </CardContent>
@@ -42,9 +44,9 @@ export default function Ama() {
             </Card>
           ))}
         </div>
-        <div className="space-y-6">
+        <div className="space-y-4">
           {messages.filter((_, i) => i % 3 === 1).map((message) => (
-            <Card key={message.id} className="cursor-pointer" onClick={() => r.push(`/ama/${message.id}`)}>
+            <Card key={message.id} className="cursor-pointer max-w-sm mx-auto" onClick={() => r.push(`/ama/${message.id}`)}>
               <CardContent>
                 {message.message.trim()}
               </CardContent>
@@ -54,9 +56,9 @@ export default function Ama() {
             </Card>
           ))}
         </div>
-        <div className="space-y-6">
+        <div className="space-y-4">
           {messages.filter((_, i) => i % 3 === 2).map((message) => (
-            <Card key={message.id} className="cursor-pointer" onClick={() => r.push(`/ama/${message.id}`)}>
+            <Card key={message.id} className="cursor-pointer max-w-sm mx-auto" onClick={() => r.push(`/ama/${message.id}`)}>
               <CardContent>
                 {message.message.trim()}
               </CardContent>
