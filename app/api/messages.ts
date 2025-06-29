@@ -4,9 +4,18 @@ import { randomUUIDv7 } from 'bun'
 import { publicEncrypt } from 'crypto'
 
 export const GET = h((req, res) => {
-  const { user_id, page = 1 } = req.query as {
-    user_id?: string
+  const { pub_key, page = 1 } = req.query as {
+    pub_key?: string
     page?: string
+  }
+
+  let user_id: string | null = null
+  if (pub_key) {
+    const user = db.query('SELECT * FROM users WHERE pub_key = ?1').as(User).get(pub_key)
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' })
+    }
+    user_id = user.id
   }
 
   const data = db.query('SELECT * FROM messages WHERE user_id is ? LIMIT ? OFFSET ?')
