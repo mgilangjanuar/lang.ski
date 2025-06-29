@@ -5,8 +5,9 @@ export const GET = h(async (req) => {
   const metadata = req.query?.metadata ? JSON.parse(
     atob(req.query.metadata)
   ) : null as {
-    title: string
+    title?: string
     description?: string
+    footer?: string
   } | null
   return new ImageResponse(metadata ? (
     <div
@@ -25,7 +26,7 @@ export const GET = h(async (req) => {
         backgroundSize: 'cover',
       }}
     >
-      <div style={{
+      {metadata.title ? <div style={{
         display: 'flex',
         fontSize: 52,
         fontWeight: 600,
@@ -33,7 +34,7 @@ export const GET = h(async (req) => {
         textWrap: 'balance',
       }}>
         {metadata.title}
-      </div>
+      </div> : <></>}
       <div style={{
         display: 'flex',
         marginTop: 40,
@@ -50,7 +51,7 @@ export const GET = h(async (req) => {
         lineHeight: 1.5,
         opacity: 0.6,
       }}>
-        {'//lang'}
+        {metadata.footer || '//lang'}
       </div>
     </div>
   ) : (
