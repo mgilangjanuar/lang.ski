@@ -15,7 +15,8 @@
     "dev": "buntal dev",
     "build": "buntal build",
     "start": "buntal start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "migrate": "bun migrate.ts"
   },
   "devDependencies": {
     "@buntal/cli": "latest",
