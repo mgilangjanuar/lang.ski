@@ -42,7 +42,7 @@ export const GET = h(async (req) => {
         lineHeight: 1.5,
         textWrap: 'balance',
       }}>
-        {metadata.description || ''}
+        {(metadata.description || '').substring(0, metadata.title ? 180 : 420)}
       </div>
       <div style={{
         display: 'flex',

@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from 'react'
 export const $ = async (req: Req) => {
   const resp = await fetch(`${new URL(req.url).origin}/api/messages/${req.params.id}`)
   const json = await resp.json()
-  const og = `https://lang.ski/og.png?v=0.0.2&metadata=${btoa(
+  const og = `${new URL(req.url).origin}/og.png?v=0.0.2&metadata=${btoa(
     JSON.stringify({
       description: json.message,
       footer: 'lang.ski/ama',
@@ -32,7 +32,7 @@ export const $ = async (req: Req) => {
   }
 }
 
-export default function AmaDetail({ params }: Readonly<{ params: { id: string } }>) {
+export default function AmaDetail({ params, data }: Readonly<{ params: { id: string }, data?: Awaited<ReturnType<typeof $>> }>) {
   const [messages, setMessages] = useState<Message[]>([])
 
   const fetchMessage = useCallback(async () => {
@@ -67,8 +67,13 @@ export default function AmaDetail({ params }: Readonly<{ params: { id: string } 
 
   return <div className="pb-8 space-y-8 max-w-4xl mx-auto">
     <Header />
+    {data?._meta && (
+      <div className="container prose max-w-full">
+        <img src={data._meta.og?.image} alt="Open Graph Image" className="w-full h-auto rounded-md" />
+      </div>
+    )}
     {messages.map((message, i) => (
-      <div className={cn('container ml-0 prose md:prose-lg md:max-w-2xl whitespace-pre-line', i > 0 && 'border-l-4 ml-4 border-current/10 pl-4')} key={message.id}>
+      <div className={cn('container ml-0 prose md:prose-lg max-w-full whitespace-pre-line', i > 0 && 'border-l-4 ml-4 border-current/10 pl-4')} key={message.id}>
         {message.message.trim()}
       </div>
     ))}

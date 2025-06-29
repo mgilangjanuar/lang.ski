@@ -1,8 +1,11 @@
+import Button from '@/components/button'
 import Card, { CardContent, CardFooter } from '@/components/card'
 import Header from '@/components/header'
+import ArrowUp from '@/components/icons/arrow-up.svg' with { type: 'text' }
+import Textarea from '@/components/textarea'
 import type { Message } from '@/lib/db'
 import { dateFormat } from '@/lib/utils'
-import { useRouter, type MetaProps } from 'buntal'
+import { Svg, useRouter, type MetaProps } from 'buntal'
 import { useCallback, useEffect, useState } from 'react'
 
 export const $ = {
@@ -14,13 +17,19 @@ export const $ = {
 
 export default function Ama() {
   const r = useRouter()
+  const [input, setInput] = useState('')
   const [messages, setMessages] = useState<Message[]>([])
 
   const fetchMessages = useCallback(async (page: number = 1) => {
     const res = await fetch(`/api/messages?page=${page}`)
     if (res.ok) {
       const data = await res.json()
-      setMessages(data)
+      setMessages(prev => [...data, ...prev].reduce((acc: Message[], curr) => {
+        if (!acc.find(item => item.id === curr.id)) {
+          acc.push(curr)
+        }
+        return acc
+      }, []))
     }
   }, [])
 
@@ -30,7 +39,27 @@ export default function Ama() {
 
   return <div className="pb-8 space-y-8 max-w-4xl mx-auto">
     <Header />
-    <div className="container max-w-4xl mx-auto">
+    <div className="container space-y-8">
+      <form className="space-y-2" onSubmit={async (e) => {
+        e.preventDefault()
+        const data = Object.fromEntries(new FormData(e.currentTarget).entries())
+        console.log('Submitting message:', data)
+      }}>
+        <Textarea name="message" maxLength={420} value={input} onChange={({ target }) => setInput(target.value)} onKeyDown={e => {
+          if (e.key === 'Enter' && e.metaKey) {
+            e.preventDefault()
+            if (input.trim()) {
+              e.currentTarget.form?.requestSubmit()
+            }
+          }
+        }} />
+        <div className="flex justify-end gap-2 w-full">
+          <Button className="flex gap-2 items-center" aria-label="Post a message" disabled={!input.trim()} type="submit">
+            <Svg className="[&>svg]:size-4" src={ArrowUp} />
+            Post
+          </Button>
+        </div>
+      </form>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="space-y-4">
           {messages.filter((_, i) => i % 3 === 0).map((message) => (
