@@ -54,7 +54,7 @@ export default function RootLayout({
             </p>
             <p className="flex items-center justify-center flex-wrap gap-2 text-current">
               <span>
-                © {new Date().getFullYear()} <Link href="/">
+                © {new Date().getFullYear()} <Link href="/" aria-label="M Gilang Januar">
                   <span
                     className="inline-block [&>svg]:inline-block [&>svg]:w-[72px] [&>svg]:h-auto !my-0 !mx-2"
                     // eslint-disable-next-line @eslint-react/dom/no-dangerously-set-innerhtml
