@@ -1,8 +1,9 @@
 import Header from '@/components/header'
+import ArrowLeft from '@/components/icons/arrow-left.svg' with { type: 'text' }
 import { loadMDX } from '@/lib/render'
 import { dateFormat } from '@/lib/utils'
 import type { Req } from '@buntal/http'
-import { Link, type MetaProps } from 'buntal'
+import { Link, Svg, type MetaProps } from 'buntal'
 import { Notfound } from 'buntal/components/notfound'
 import { join } from 'path'
 import { useMemo } from 'react'
@@ -83,7 +84,18 @@ export default function Post({
   const html = useMemo(() => (data && 'html' in data ? data.html : ''), [data])
 
   return <div className="pb-8 space-y-8 max-w-4xl mx-auto">
-    <Header />
+    <Header>
+      <div className="flex items-center gap-4">
+        <Link href="/">
+          <Svg src={ArrowLeft} className="[&>svg]:size-4 shrink-0" />
+        </Link>
+        <div className="grid grid-cols-1">
+          <span className="truncate font-medium">
+            {title}
+          </span>
+        </div>
+      </div>
+    </Header>
     <div className="container prose md:prose-lg md:max-w-2xl mx-auto">
       <h1 className="text-balance">{title}</h1>
       <div className="flex items-center gap-2 text-sm md:text-base text-current/70">
@@ -101,11 +113,6 @@ export default function Post({
       </div>
       {/* eslint-disable-next-line @eslint-react/dom/no-dangerously-set-innerhtml */}
       <div dangerouslySetInnerHTML={{ __html: html }} />
-    </div>
-    <div className="container max-w-prose md:max-w-2xl mx-auto">
-      <Link href="/" className="text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2 text-base md:text-lg">
-        &larr; <span>back to home</span>
-      </Link>
     </div>
   </div>
 }
