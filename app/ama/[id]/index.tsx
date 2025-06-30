@@ -2,7 +2,7 @@ import Header from '@/components/header'
 import { Message } from '@/lib/db'
 import { cn } from '@/lib/utils'
 import type { Req } from '@buntal/http'
-import type { MetaProps } from 'buntal'
+import { Link, type MetaProps } from 'buntal'
 import { useCallback, useEffect, useState } from 'react'
 
 export const $ = async (req: Req<{ id: string }>) => {
@@ -67,6 +67,11 @@ export default function AmaDetail({ params }: Readonly<{ params: { id: string } 
 
   return <div className="pb-8 space-y-8 max-w-4xl mx-auto">
     <Header />
+    <div className="container">
+      <Link href="/ama" className="text-current/70 hover:text-current cursor-pointer hover:[&>span]:underline underline-offset-4 flex items-center gap-2 text-base md:text-lg">
+        &larr; <span>back</span>
+      </Link>
+    </div>
     {messages.map((message, i) => (
       <div className={cn('container ml-0 prose md:prose-lg max-w-full whitespace-pre-line break-words', i > 0 ? 'border-l-4 ml-4 border-current/10 pl-6' : '')} key={message.id}>
         <p>
