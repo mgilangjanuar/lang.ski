@@ -33,7 +33,7 @@ export default function RootLayout({
           }}
         />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="stylesheet" href="/globals.css?v=0.0.23" />
+        <link rel="stylesheet" href="/globals.css?v=0.0.24" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

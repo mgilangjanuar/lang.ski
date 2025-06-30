@@ -1,11 +1,11 @@
 import Header from '@/components/header'
-import type { Message } from '@/lib/db'
+import { Message } from '@/lib/db'
 import { cn } from '@/lib/utils'
 import type { Req } from '@buntal/http'
 import type { MetaProps } from 'buntal'
 import { useCallback, useEffect, useState } from 'react'
 
-export const $ = async (req: Req) => {
+export const $ = async (req: Req<{ id: string }>) => {
   const resp = await fetch(`${new URL(req.url).origin}/api/messages/${req.params.id}`)
   const json = await resp.json()
   const og = `${new URL(req.url).origin}/og.png?v=0.0.2&metadata=${btoa(
