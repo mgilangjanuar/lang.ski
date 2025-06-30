@@ -1,3 +1,4 @@
+import Signature from '@/components/signature.svg' with { type: 'text' }
 import { Link, Meta, type MetaProps } from 'buntal'
 
 export default function RootLayout({
@@ -9,11 +10,6 @@ export default function RootLayout({
     _meta: MetaProps
   }
 }>) {
-
-  // useEffect(() => {
-  //   // temporary hack to prevent flickering on initial load
-  //   document.body.style.visibility = 'visible'
-  // }, [])
 
   return (
     <html lang="en">
@@ -37,7 +33,7 @@ export default function RootLayout({
           }}
         />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="stylesheet" href="/globals.css?v=0.0.22" />
+        <link rel="stylesheet" href="/globals.css?v=0.0.23" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -58,7 +54,13 @@ export default function RootLayout({
             </p>
             <p className="flex items-center justify-center flex-wrap gap-2 text-current">
               <span>
-                © {new Date().getFullYear()} <Link href="/"><img src="/signature.png" alt="Signature" width={72} loading="lazy" className="inline-block w-[72px] h-auto !my-0 !mx-2" /></Link>
+                © {new Date().getFullYear()} <Link href="/">
+                  <span
+                    className="inline-block [&>svg]:inline-block [&>svg]:w-[72px] [&>svg]:h-auto !my-0 !mx-2"
+                    // eslint-disable-next-line @eslint-react/dom/no-dangerously-set-innerhtml
+                    dangerouslySetInnerHTML={{ __html: Signature }}
+                  />
+                </Link>
               </span>
               <span>
                 Built with <a className="font-normal text-inherit" href="https://buntaljs.org" target="_blank" rel="noopener noreferrer">Buntal JS</a>
