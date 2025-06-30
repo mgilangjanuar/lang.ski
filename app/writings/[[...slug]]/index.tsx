@@ -85,7 +85,7 @@ export default function Post({
 
   return <div className="pb-8 space-y-8 max-w-4xl mx-auto">
     <Header>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 w-full">
         <Link href="/">
           <Svg src={ArrowLeft} className="[&>svg]:size-4 shrink-0" />
         </Link>
