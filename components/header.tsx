@@ -21,7 +21,7 @@ export default function Header({
     }
   }, [])
 
-  return <header className={cn('h-16 flex items-center gap-4 container border-b border-current/10 bg-white z-10 sticky top-0')}>
+  return <header className={cn('flex items-center gap-4 container border-b border-current/10 bg-white z-10 sticky top-0 transition-all', top > 64 ? 'h-12' : 'h-16')}>
     {top > 64 && children ? children : <Link className="text-xl font-medium text-current" href="/">
       <Svg className="[&>svg]:h-auto [&>svg]:w-24" src={Signature} />
     </Link>}

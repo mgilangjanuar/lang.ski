@@ -99,13 +99,7 @@ export default function Post({
     <div className="container prose md:prose-lg md:max-w-2xl mx-auto">
       <h1 className="text-balance">{title}</h1>
       <div className="flex items-center gap-2 text-sm md:text-base text-current/70">
-        <span>
-          M Gilang Januar
-        </span>
         {date && <>
-          <span>
-            &#183;
-          </span>
           <time dateTime={date.toString()}>
             {dateFormat(date)}
           </time>
