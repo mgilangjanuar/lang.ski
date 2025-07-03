@@ -48,7 +48,7 @@ export default function HomePage({
           A founding engineer, SaaS creator, and solo founder of an AI-based software agency in Indonesia.
         </p>
         <div className="flex items-center gap-2.5">
-          <a href="https://bsky.app/profile/lang.ski" target="_blank" rel="noopener noreferrer" aria-label="Go to lang.ski on Bluesky">
+          <a href="https://bsky.app/profile/did:plc:fth3asm6yevtzy6qeze3bi7o" target="_blank" rel="noopener noreferrer" aria-label="Go to lang.ski on Bluesky">
             <Button className="p-0 size-10" variant="ghost" aria-label="Bluesky">
               <Svg className="[&>svg]:size-5" src={BlueskyIcon} />
             </Button>
