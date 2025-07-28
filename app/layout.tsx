@@ -1,5 +1,6 @@
 import Signature from '@/components/signature.svg' with { type: 'text' }
 import { Link, Meta, type MetaProps } from 'buntal'
+import { useEffect } from 'react'
 
 export default function RootLayout({
   children,
@@ -42,10 +43,10 @@ export default function RootLayout({
         />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" media="print" />
       </head>
-      <body>
-        <div className="min-h-screen">
+      <body style={{ visibility: 'hidden' }}>
+        <Template>
           {children}
-        </div>
+        </Template>
         <div className="border-t border-current/10 max-w-4xl mx-auto mt-12">
           <div className="container prose max-w-full py-12 text-center text-sm">
             <p className="sm:text-balance text-current/75">
@@ -70,5 +71,17 @@ export default function RootLayout({
         </div>
       </body>
     </html>
+  )
+}
+
+function Template({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    document.body.style.visibility = 'visible'
+  }, [])
+
+  return (
+    <div className="min-h-screen">
+      {children}
+    </div>
   )
 }

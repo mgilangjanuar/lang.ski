@@ -2,6 +2,7 @@ import Button from '@/components/button'
 import BlueskyIcon from '@/components/icons/brand-bluesky.svg' with { type: 'text' }
 import GitHubIcon from '@/components/icons/brand-github.svg' with { type: 'text' }
 import MailIcon from '@/components/icons/mail.svg' with { type: 'text' }
+import YouTubeIcon from '@/components/icons/brand-youtube.svg' with { type: 'text' }
 import { loadMetadata } from '@/lib/render'
 import { dateFormat } from '@/lib/utils'
 import { Link, Svg } from 'buntal'
@@ -56,6 +57,11 @@ export default function HomePage({
           <a href="https://github.com/mgilangjanuar" target="_blank" rel="noopener noreferrer" aria-label="Go to mgilangjanuar on GitHub">
             <Button className="p-0 size-10" variant="ghost" aria-label="GitHub">
               <Svg className="[&>svg]:size-5" src={GitHubIcon} />
+            </Button>
+          </a>
+          <a href="https://youtube.com/mgilangjanuar" target="_blank" rel="noopener noreferrer" aria-label="Watch mgilangjanuar on YouTube">
+            <Button className="p-0 size-10" variant="ghost" aria-label="YouTube">
+              <Svg className="[&>svg]:size-5" src={YouTubeIcon} />
             </Button>
           </a>
           <a href="mailto:hi@lang.ski" rel="noopener noreferrer" aria-label="Email me at hi@lang.ski">
