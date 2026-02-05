@@ -47,7 +47,7 @@ export default function HomePage({
         <div className="prose">
           <h2>M Gilang Januar</h2>
           <p className="sm:text-balance text-base">
-            A founding engineer, SaaS creator, and solo founder of an AI-based
+            Expert multi-modal applied AI engineer, SaaS creator, and solo founder of an AI-based
             software agency in Indonesia.
           </p>
           <div className="flex items-center gap-2.5">
@@ -122,7 +122,7 @@ export default function HomePage({
             </li>
             <li>
               <a
-                className="font-normal no-underline hover:[&>span:first-child]:underline"
+                className="font-normal line-through hover:[&>span:first-child]:underline"
                 href="https://chat.helpedby.ai"
                 target="_blank"
                 rel="noopener noreferrer"
