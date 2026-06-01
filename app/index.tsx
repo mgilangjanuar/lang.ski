@@ -122,38 +122,6 @@ export default function HomePage({
             </li>
             <li>
               <a
-                className="font-normal line-through hover:[&>span:first-child]:underline"
-                href="https://chat.helpedby.ai"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Helpedby AI</span>{" "}
-                <span className="font-mono">↗&#xFE0E;</span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="font-normal no-underline hover:[&>span:first-child]:underline"
-                href="https://notes.helpedby.ai"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Notes</span> <span className="font-mono">↗&#xFE0E;</span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="font-normal line-through hover:[&>span:first-child]:underline"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>NextReady</span>{" "}
-                <span className="font-mono">↗&#xFE0E;</span>
-              </a>
-            </li>
-            <li>
-              <a
                 className="font-normal no-underline hover:[&>span:first-child]:underline"
                 href="https://uselateron.com"
                 target="_blank"
@@ -177,11 +145,43 @@ export default function HomePage({
             <li>
               <a
                 className="font-normal no-underline hover:[&>span:first-child]:underline"
+                href="https://notes.helpedby.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Notes</span> <span className="font-mono">↗&#xFE0E;</span>
+              </a>
+            </li>
+            <li>
+              <a
+                className="font-normal no-underline hover:[&>span:first-child]:underline"
                 href="https://menjadisolopreneur.com"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <span>Menjadi Solopreneur</span>{" "}
+                <span className="font-mono">↗&#xFE0E;</span>
+              </a>
+            </li>
+            <li>
+              <a
+                className="font-normal line-through hover:[&>span:first-child]:underline"
+                href="https://chat.helpedby.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Helpedby AI</span>{" "}
+                <span className="font-mono">↗&#xFE0E;</span>
+              </a>
+            </li>
+            <li>
+              <a
+                className="font-normal line-through hover:[&>span:first-child]:underline"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>NextReady</span>{" "}
                 <span className="font-mono">↗&#xFE0E;</span>
               </a>
             </li>
