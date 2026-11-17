@@ -47,8 +47,7 @@ export default function HomePage({
         <div className="prose">
           <h2>M Gilang Januar</h2>
           <p className="sm:text-balance text-base">
-            Expert multi-modal applied AI engineer, SaaS creator, and solo founder of an AI-based
-            software agency in Indonesia.
+            Expert multimodal applied AI engineer, SaaS creator, and former solo founder of an AI-based software agency in Indonesia.
           </p>
           <div className="flex items-center gap-2.5">
             <a
