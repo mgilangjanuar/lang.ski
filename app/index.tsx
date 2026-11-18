@@ -1,8 +1,7 @@
 import Button from "@/components/button";
-import BlueskyIcon from "@/components/icons/brand-bluesky.svg" with { type: "text" };
+import LinkedinIcon from "@/components/icons/brand-linkedin.svg" with { type: "text" };
 import GitHubIcon from "@/components/icons/brand-github.svg" with { type: "text" };
 import MailIcon from "@/components/icons/mail.svg" with { type: "text" };
-import YouTubeIcon from "@/components/icons/brand-youtube.svg" with { type: "text" };
 import { loadMetadata } from "@/lib/render";
 import { dateFormat } from "@/lib/utils";
 import { Link, Svg } from "buntal";
@@ -51,17 +50,17 @@ export default function HomePage({
           </p>
           <div className="flex items-center gap-2.5">
             <a
-              href="https://bsky.app/profile/did:plc:fth3asm6yevtzy6qeze3bi7o"
+              href="https://linkedin.com/in/mgilangjanuar"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Go to lang.ski on Bluesky"
+              aria-label="Go to mgilangjanuar on LinkedIn"
             >
               <Button
                 className="p-0 size-10"
                 variant="ghost"
-                aria-label="Bluesky"
+                aria-label="LinkedIn"
               >
-                <Svg className="[&>svg]:size-5" src={BlueskyIcon} />
+                <Svg className="[&>svg]:size-5" src={LinkedinIcon} />
               </Button>
             </a>
             <a
@@ -76,20 +75,6 @@ export default function HomePage({
                 aria-label="GitHub"
               >
                 <Svg className="[&>svg]:size-5" src={GitHubIcon} />
-              </Button>
-            </a>
-            <a
-              href="https://youtube.com/mgilangjanuar"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Watch mgilangjanuar on YouTube"
-            >
-              <Button
-                className="p-0 size-10"
-                variant="ghost"
-                aria-label="YouTube"
-              >
-                <Svg className="[&>svg]:size-5" src={YouTubeIcon} />
               </Button>
             </a>
             <a
