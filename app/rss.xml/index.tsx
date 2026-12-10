@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/config'
 import { loadMetadata } from '@/lib/render'
 import { h } from '@buntal/http'
 import { readdirSync } from 'fs'
@@ -41,9 +42,9 @@ export const GET = h(async (req, res) => {
     .send(
       toRssFeed(
         {
-          title: '//lang.ski',
+          title: '//lang',
           description: 'Thoughts from a random technical founder and software engineer',
-          url: 'https://lang.ski'
+          url: SITE_URL
         },
         files.map(
           (file) =>

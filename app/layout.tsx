@@ -1,4 +1,5 @@
 import Signature from '@/components/signature.svg' with { type: 'text' }
+import { SITE_URL } from '@/lib/config'
 import { Link, Meta, type MetaProps } from 'buntal'
 import { useEffect } from 'react'
 
@@ -20,13 +21,13 @@ export default function RootLayout({
             title: '//lang',
             description: 'Thoughts from a random technical founder and software engineer',
             og: {
-              image: 'https://lang.ski/og.png?v=0.0.2',
+              image: `${SITE_URL}/og.png?v=0.0.2`,
               type: 'website',
               site_name: '//lang',
-              url: 'https://lang.ski'
+              url: SITE_URL
             },
             twitter: {
-              image: 'https://lang.ski/og.png?v=0.0.2',
+              image: `${SITE_URL}/og.png?v=0.0.2`,
               card: 'summary_large_image'
             },
             author: 'M Gilang Januar',

@@ -1,5 +1,6 @@
 import Header from '@/components/header'
 import ArrowLeft from '@/components/icons/arrow-left.svg' with { type: 'text' }
+import { SITE_URL } from '@/lib/config'
 import { loadMDX } from '@/lib/render'
 import { dateFormat } from '@/lib/utils'
 import type { Req } from '@buntal/http'
@@ -25,12 +26,8 @@ export const $ = async (req: Req) => {
     // Load and render MDX content
     const result = await loadMDX(mdPath)
     const { title, description } = result.metadata
-    const og = `https://lang.ski/og.png?v=0.0.2&metadata=${btoa(
-      JSON.stringify({
-        title,
-        description
-      })
-    )}`
+    // pre-rendered by scripts/export.ts for the static (GitHub Pages) build
+    const og = `${SITE_URL}/og/${slug}.png?v=0.0.2`
     return {
       ...result,
       _meta: {
@@ -40,7 +37,7 @@ export const $ = async (req: Req) => {
           image: og,
           type: 'article',
           site_name: '//lang',
-          url: `https://lang.ski/writings/${slug}`,
+          url: `${SITE_URL}/writings/${slug}`,
         },
         twitter: {
           image: og,

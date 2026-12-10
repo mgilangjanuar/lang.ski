@@ -23,7 +23,7 @@ async function renderMDXToStaticMarkup(filePath: string): Promise<MDXResult> {
     jsxImportSource: 'react',
     rehypePlugins: [[rehypePrettyCode]]
   }).then((code) => {
-    return new Blob([code.value], { type: 'application/javascript' })
+    return new Blob([String(code)], { type: 'application/javascript' })
   })
 
   const url = URL.createObjectURL(blob)
